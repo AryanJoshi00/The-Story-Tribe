@@ -72,10 +72,17 @@ function WorkshopCard({ title, description, position, isActive, index }) {
   }
 
   const style = getCardStyle()
+  const positionClass = {
+    center: styles.cardCenter,
+    left: styles.cardLeft,
+    right: styles.cardRight,
+    'exiting-left': styles.cardExitingLeft,
+    'hidden-right': styles.cardHiddenRight,
+  }[position]
 
   return (
     <article 
-      className={`${styles.card} ${isActive ? styles.active : styles.inactive}`}
+      className={`${styles.card} ${positionClass} ${isActive ? styles.active : styles.inactive}`}
       style={style}
     >
       <div className={styles.imageContainer}>

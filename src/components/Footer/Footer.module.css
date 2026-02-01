@@ -1,10 +1,7 @@
 .footer {
-  background-color: var(--color-primary);
+  background-color: #000000;
   padding: clamp(3rem, 6vw, 4rem) var(--container-padding) 2rem;
   text-align: center;
-  /* Snap as the final vertical section */
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 .findUs {
@@ -14,7 +11,7 @@
 .findUsTitle {
   font-size: 1.125rem;
   font-weight: 600;
-  color: var(--color-white);
+  color: #ffffff;
   margin-bottom: 1.25rem;
   letter-spacing: 0.02em;
 }
@@ -31,12 +28,12 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: var(--color-white);
+  color: #ffffff;
   transition: color 0.25s ease, transform 0.25s ease;
 }
 
 .iconLink:hover {
-  color: var(--color-accent);
+  color: rgba(255, 255, 255, 0.7);
   transform: scale(1.1);
 }
 
@@ -49,12 +46,12 @@
   width: 100%;
   max-width: 400px;
   height: 1px;
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.2);
   margin: 0 auto 2rem;
 }
 
 .copyright {
   font-size: 0.8125rem;
-  color: var(--color-white);
+  color: #ffffff;
   opacity: 0.85;
 }

@@ -1,7 +1,10 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
+import YouTube from './pages/YouTube'
+import Instagram from './pages/Instagram'
 import ComingSoon from './pages/ComingSoon'
+import Contact from './pages/Contact'
 
 export default function App() {
   return (
@@ -9,11 +12,11 @@ export default function App() {
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="courses" element={<ComingSoon />} />
-        <Route path="youtube" element={<ComingSoon />} />
-        <Route path="instagram" element={<ComingSoon />} />
+        <Route path="youtube" element={<YouTube />} />
+        <Route path="instagram" element={<Instagram />} />
         <Route path="books" element={<ComingSoon />} />
         <Route path="public-speaking" element={<ComingSoon />} />
-        <Route path="contact" element={<ComingSoon />} />
+        <Route path="contact" element={<Contact />} />
         <Route path="about" element={<ComingSoon />} />
       </Route>
     </Routes>

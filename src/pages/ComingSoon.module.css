@@ -6,30 +6,31 @@
   justify-content: center;
   padding: var(--container-padding);
   text-align: center;
-  background-color: var(--color-primary);
+  background-color: #000000;
 }
 
 .title {
   font-size: clamp(2rem, 5vw, 3.5rem);
   margin-bottom: 1rem;
-  color: var(--color-white);
+  color: #ffffff;
 }
 
 .subtitle {
   font-size: 1.125rem;
-  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.8);
   margin-bottom: 2rem;
 }
 
 .link {
-  color: var(--color-accent);
+  color: #ffffff;
   font-weight: 500;
-  transition: opacity 0.2s ease;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease;
 }
 
 .link:hover {
-  opacity: 0.85;
-  text-decoration: underline;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .link::after {

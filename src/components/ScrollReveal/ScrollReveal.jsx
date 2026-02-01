@@ -4,8 +4,16 @@ import styles from './ScrollReveal.module.css'
 export default function ScrollReveal({ children, className = '' }) {
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
+    requestAnimationFrame(() => {
+      setReady(true)
+    })
+  }, [])
+
+  useEffect(() => {
+    if (!ready) return
     const el = ref.current
     if (!el) return
     const observer = new IntersectionObserver(
@@ -16,7 +24,7 @@ export default function ScrollReveal({ children, className = '' }) {
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [])
+  }, [ready])
 
   return (
     <div

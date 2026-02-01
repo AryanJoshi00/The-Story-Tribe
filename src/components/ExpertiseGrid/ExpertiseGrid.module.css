@@ -1,9 +1,6 @@
 .section {
   padding: var(--section-spacing) var(--container-padding);
-  background-color: var(--color-primary);
-  /* Snap as a main vertical section */
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  background-color: #000000;
 }
 
 .container {
@@ -13,7 +10,7 @@
 
 .heading {
   font-size: clamp(2rem, 4vw, 2.75rem);
-  color: var(--color-white);
+  color: #ffffff;
   margin-bottom: 3rem;
   text-align: center;
 }
@@ -25,18 +22,18 @@
 }
 
 .card {
-  background-color: var(--color-white);
-  color: var(--color-black);
+  background-color: #ffffff;
+  color: #000000;
   padding: clamp(2rem, 3vw, 2.5rem);
   border-radius: 12px;
   text-align: center;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
   transform: scale(1.02);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
 
 .iconWrap {
@@ -44,12 +41,12 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 1.5rem;
-  color: #555;
+  color: rgba(0, 0, 0, 0.6);
   transition: color 0.25s ease;
 }
 
 .card:hover .iconWrap {
-  color: #333;
+  color: rgba(0, 0, 0, 0.8);
 }
 
 .icon {
@@ -61,13 +58,13 @@
   font-size: 1.25rem;
   font-weight: 600;
   margin-bottom: 0.75rem;
-  color: var(--color-black);
+  color: #000000;
 }
 
 .cardText {
   font-size: 0.9375rem;
   line-height: 1.65;
-  color: #444;
+  color: rgba(0, 0, 0, 0.8);
 }
 
 @media (max-width: 992px) {

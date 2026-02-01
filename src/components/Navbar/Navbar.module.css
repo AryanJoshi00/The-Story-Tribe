@@ -11,7 +11,7 @@
 
 .header.scrolled {
   background-color: #000000;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
 .container {
@@ -96,9 +96,10 @@
   margin-top: 0.5rem;
   min-width: 160px;
   padding: 0.5rem 0;
-  background-color: rgba(0, 0, 0, 0.96);
+  background-color: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-4px);
@@ -161,7 +162,7 @@
   right: 0;
   padding: 1.5rem var(--container-padding);
   background-color: #000000;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
   flex-direction: column;
   gap: 0.75rem;
   max-height: 0;
@@ -189,6 +190,9 @@
 
 .mobileDropdown .mobileLink {
   padding-left: 1rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
 }
 
 @media (max-width: 900px) {
