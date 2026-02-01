@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import styles from './Navbar.module.css'
 
 const navItems = [
+  { path: '/', label: 'Home' },
   { path: '/courses', label: 'Courses' },
   {
     label: 'Content',
@@ -12,9 +13,9 @@ const navItems = [
     ],
   },
   { path: '/books', label: 'Books' },
-  { path: '/public-speaking', label: 'Public Speaking' },
-  { path: '/contact', label: 'Contact' },
+  { path: '/workshops', label: 'Workshops' },
   { path: '/about', label: 'About' },
+  { path: '/contact', label: 'Contact' },
 ]
 
 export default function Navbar() {

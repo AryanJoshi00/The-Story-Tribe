@@ -3,7 +3,7 @@
   position: relative;
   height: 100vh;
   min-height: 100vh;
-  background: #000000;
+  background: var(--bg-base);
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -30,7 +30,7 @@
 .heroOverlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(26, 26, 26, 0.55);
   z-index: 2;
 }
 
@@ -132,7 +132,7 @@
 
 .title {
   font-size: clamp(2.75rem, 6vw, 4.5rem);
-  color: var(--color-white);
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   letter-spacing: -0.02em;
   max-width: 16ch;
@@ -141,7 +141,7 @@
 .subtitle {
   font-size: clamp(1rem, 1.5vw, 1.25rem);
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-muted);
   max-width: 42ch;
   margin-bottom: 2.5rem;
 }
@@ -149,27 +149,28 @@
 .cta {
   display: inline-block;
   padding: 1rem 2rem;
-  background-color: #ffffff;
-  color: #000000;
+  background-color: var(--text-primary);
+  color: var(--bg-base);
   font-weight: 600;
   font-size: 1rem;
   border-radius: 8px;
   border: 1px solid transparent;
-  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .cta:hover {
   transform: translateY(-2px);
   background-color: transparent;
-  border-color: #ffffff;
-  color: #ffffff;
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  box-shadow: 0 0 0 2px var(--color-accent), 0 4px 20px rgba(255, 211, 92, 0.35);
 }
 
 .cta::after {
   display: none;
 }
 
-/* Mobile: center content, logo below hero text, scaled down */
+/* Tablet: center content, logo scaled */
 @media (max-width: 900px) {
   .hero {
     justify-content: center;
@@ -201,4 +202,83 @@
     width: 100%;
     max-width: none;
   }
+}
+
+/* Mobile (≤768px): editorial stack — logo in flow, no parallax, clear spacing */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  /* Logo: normal flow, first in stack (DOM order), centered, always visible */
+  .logoWrap {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 70%;
+    max-width: 300px;
+    margin: 0 auto 28px;
+    transform: none !important;
+    will-change: auto;
+    flex-shrink: 0;
+    z-index: 4;
+  }
+
+  .logoImg {
+    width: 100%;
+    max-width: 100%;
+    opacity: 1;
+  }
+
+  /* Ensure entrance animation doesn’t leave logo hidden on mobile */
+  .logoWrap .logoImg.animate {
+    opacity: 0;
+    animation: logoRise 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .content {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Spacing: Logo → Headline 24–32px, Headline → Text 16–20px, Text → CTA 24px */
+  .title {
+    margin-top: 0;
+    margin-bottom: 18px;
+  }
+
+  .subtitle {
+    margin-bottom: 24px;
+  }
+}
+
+/* Light mode: hero stays charcoal with light text (hero bg is dark) */
+:global([data-theme="light"]) .hero {
+  background: #1a1a1a;
+}
+
+:global([data-theme="light"]) .hero .title {
+  color: #ffffff;
+}
+
+:global([data-theme="light"]) .hero .subtitle {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+:global([data-theme="light"]) .hero .cta {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  border-color: transparent;
+}
+
+:global([data-theme="light"]) .hero .cta:hover {
+  background-color: transparent;
+  border-color: #ffffff;
+  color: #ffffff;
 }

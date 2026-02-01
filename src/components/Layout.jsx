@@ -2,6 +2,7 @@ import { useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
+import ThemeToggle from './ThemeToggle'
 
 function ScrollToTop() {
   const location = useLocation()
@@ -36,6 +37,7 @@ export default function Layout() {
       <Navbar />
       <Outlet />
       <Footer />
+      <ThemeToggle />
     </>
   )
 }

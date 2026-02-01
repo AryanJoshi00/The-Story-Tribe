@@ -16,11 +16,6 @@ const items = [
     title: 'Author',
     text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
   },
-  {
-    icon: 'user-board',
-    title: 'Investor',
-    text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-  },
 ]
 
 const iconMap = {
@@ -43,13 +38,6 @@ const iconMap = {
       <path d="M12 19l7-7 3 3-7 7-3-3z" />
       <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
       <path d="M2 2l7.586 7.586" />
-    </svg>
-  ),
-  'user-board': (
-    <svg className={styles.icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-      <path d="M3 9h18" />
-      <path d="M9 21V9" />
     </svg>
   ),
 }

@@ -4,7 +4,7 @@
 
 .page {
   min-height: 100vh;
-  background-color: #000000;
+  background-color: var(--bg-base);
 }
 
 /* ---------- SECTION 1: HERO CONTENT SHOWCASE ---------- */
@@ -27,7 +27,7 @@
   font-family: 'DM Serif Display', Georgia, serif;
   font-size: clamp(2.25rem, 5vw, 3.5rem);
   font-weight: 400;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 1.25rem;
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -36,7 +36,7 @@
 .heroDesc {
   font-size: 1rem;
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-muted);
   margin-bottom: 2rem;
   max-width: 42ch;
 }
@@ -44,8 +44,8 @@
 .cta {
   display: inline-block;
   padding: 1rem 2rem;
-  background-color: #ffffff;
-  color: #000000;
+  background-color: var(--text-primary);
+  color: var(--bg-base);
   font-weight: 600;
   font-size: 1rem;
   border-radius: 8px;
@@ -57,8 +57,8 @@
 .cta:hover {
   transform: translateY(-2px);
   background-color: transparent;
-  border-color: #ffffff;
-  color: #ffffff;
+  border-color: var(--text-primary);
+  color: var(--text-primary);
 }
 
 .heroFeatured {
@@ -73,7 +73,7 @@
   overflow: hidden;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
   aspect-ratio: 16 / 9;
-  background: #1a1a1a;
+  background: var(--bg-base);
 }
 
 .featuredCardLink {
@@ -114,7 +114,7 @@
   height: 64px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.95);
-  color: #000000;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -140,7 +140,7 @@
   font-family: 'DM Serif Display', Georgia, serif;
   font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 400;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 2rem;
   max-width: var(--max-width);
   margin-left: auto;
@@ -162,7 +162,7 @@
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
-  background: #1a1a1a;
+  background: var(--bg-base);
   aspect-ratio: 9 / 16;
   width: 100%;
   max-height: 520px;
@@ -217,7 +217,7 @@
   height: 48px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.95);
-  color: #000000;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -234,7 +234,7 @@
 .videoCardTitle {
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary);
   line-height: 1.35;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -263,7 +263,7 @@
   font-family: 'DM Serif Display', Georgia, serif;
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 400;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   line-height: 1.2;
 }

@@ -25,11 +25,6 @@ export const youtubeVideos = [
     id: 5,
     url: 'https://youtube.com/shorts/V2XdI_JOEYU?si=3-dQngzi7WdMuNFI',
   },
-  {
-    id: 6,
-    url: 'https://youtube.com/shorts/V2XdI_JOEYU?si=3-dQngzi7WdMuNFI',
-  },
-  { id: 7, url: 'https://youtube.com/shorts/zNEc3btfdqU?si=gOEvitf1L_4rBeh0' },
 ]
 
 export const instagramReels = [

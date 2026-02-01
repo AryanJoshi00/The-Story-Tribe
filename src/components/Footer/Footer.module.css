@@ -1,5 +1,5 @@
 .footer {
-  background-color: #000000;
+  background-color: var(--bg-base);
   padding: clamp(3rem, 6vw, 4rem) var(--container-padding) 2rem;
   text-align: center;
 }
@@ -11,7 +11,7 @@
 .findUsTitle {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 1.25rem;
   letter-spacing: 0.02em;
 }
@@ -28,12 +28,12 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: #ffffff;
+  color: var(--text-primary);
   transition: color 0.25s ease, transform 0.25s ease;
 }
 
 .iconLink:hover {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-muted);
   transform: scale(1.1);
 }
 
@@ -46,12 +46,12 @@
   width: 100%;
   max-width: 400px;
   height: 1px;
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--border-subtle);
   margin: 0 auto 2rem;
 }
 
 .copyright {
   font-size: 0.8125rem;
-  color: #ffffff;
+  color: var(--text-primary);
   opacity: 0.85;
 }
