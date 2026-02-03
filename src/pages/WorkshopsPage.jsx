@@ -1,8 +1,17 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { upcomingWorkshop, workshops } from '../data/workshops'
+import WorkshopRegisterModal from '../components/WorkshopRegisterModal'
 import styles from './WorkshopsPage.module.css'
 
 export default function WorkshopsPage() {
+  const [registerOpen, setRegisterOpen] = useState(false)
+  const [registerWorkshopTitle, setRegisterWorkshopTitle] = useState(null)
+
+  const openRegister = (title) => {
+    setRegisterWorkshopTitle(title)
+    setRegisterOpen(true)
+  }
+
   return (
     <main className={styles.page}>
       <header className={styles.header}>
@@ -19,12 +28,13 @@ export default function WorkshopsPage() {
         <article className={styles.upcomingCard}>
           <h3 className={styles.cardTitle}>{upcomingWorkshop.title}</h3>
           <p className={styles.cardDescription}>{upcomingWorkshop.description}</p>
-          <Link
-            to={upcomingWorkshop.registerUrl}
+          <button
+            type="button"
             className={styles.cta}
+            onClick={() => openRegister(upcomingWorkshop.title)}
           >
             {upcomingWorkshop.registerLabel}
-          </Link>
+          </button>
         </article>
       </section>
 
@@ -51,6 +61,12 @@ export default function WorkshopsPage() {
           ))}
         </div>
       </section>
+
+      <WorkshopRegisterModal
+        open={registerOpen}
+        onClose={() => setRegisterOpen(false)}
+        workshopTitle={registerWorkshopTitle}
+      />
     </main>
   )
 }

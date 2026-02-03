@@ -1,0 +1,516 @@
+/* ==================== CLOSED BOOK CARD ==================== */
+
+.bookCard {
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  outline: none;
+}
+
+.bookCard:hover {
+  transform: translateY(-8px);
+}
+
+.bookCard:focus-visible {
+  outline: 2px solid var(--border-hover);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.bookContainer {
+  perspective: 1400px;
+  perspective-origin: center center;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.book {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.bookCard:hover .book {
+  transform: rotateY(-5deg) rotateX(3deg);
+}
+
+.bookCover {
+  position: relative;
+  width: 280px;
+  height: 400px;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.3),
+    0 20px 60px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.bookCard:hover .bookCover {
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.4),
+    0 25px 80px rgba(0, 0, 0, 0.3);
+}
+
+.coverImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.bookSpine {
+  position: absolute;
+  left: -20px;
+  top: 0;
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.4),
+    rgba(0, 0, 0, 0.2),
+    rgba(255, 255, 255, 0.05)
+  );
+  transform: rotateY(-90deg);
+  transform-origin: right center;
+  z-index: 1;
+}
+
+.bookShadow {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 30px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.3) 0%,
+    transparent 70%
+  );
+  filter: blur(10px);
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+.bookCard:hover .bookShadow {
+  opacity: 0.7;
+}
+
+.bookInfo {
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.bookTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: var(--text-primary);
+}
+
+.bookAuthor {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ==================== OPEN BOOK OVERLAY ==================== */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  transition:
+    opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    backdrop-filter 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  pointer-events: none;
+}
+
+.overlayActive {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  pointer-events: all;
+}
+
+.closeButton {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 1002;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.closeButton:active {
+  transform: scale(0.95);
+}
+
+.openBookContainer {
+  perspective: 2000px;
+  perspective-origin: center center;
+  max-width: 1400px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.openBook {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 600px;
+  transform-style: preserve-3d;
+  display: flex;
+  transform: scale(0.8) rotateY(0deg);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.openBookActive {
+  transform: scale(1) rotateY(0deg);
+  opacity: 1;
+}
+
+/* Left Page (Cover) */
+.leftPage {
+  flex: 1;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: right center;
+  position: relative;
+}
+
+.pageCover {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow:
+    -10px 0 30px rgba(0, 0, 0, 0.3),
+    inset 10px 0 20px rgba(0, 0, 0, 0.1);
+  border-radius: 4px 0 0 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.buyCta {
+  display: inline-block;
+  padding: 0.875rem 1.75rem;
+  background: #1a1a1a;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.buyCta:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.pageCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pageCover::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 100%;
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.15),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Book Spine */
+.spine {
+  width: 40px;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.3),
+    rgba(0, 0, 0, 0.15),
+    rgba(255, 255, 255, 0.05)
+  );
+  box-shadow:
+    inset 2px 0 10px rgba(0, 0, 0, 0.4),
+    inset -2px 0 10px rgba(0, 0, 0, 0.2);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.spine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Right Page (Content) */
+.rightPage {
+  flex: 1;
+  height: 100%;
+  background: #fafaf8;
+  box-shadow:
+    10px 0 30px rgba(0, 0, 0, 0.3),
+    inset -10px 0 20px rgba(0, 0, 0, 0.05);
+  border-radius: 0 4px 4px 0;
+  overflow-y: auto;
+  position: relative;
+}
+
+.rightPage::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.1),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pageContent {
+  padding: 4rem 4rem 4rem 5rem;
+  color: #2a2a2a;
+  position: relative;
+  z-index: 2;
+}
+
+.contentHeader {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.contentHeader h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: #1a1a1a;
+}
+
+.author {
+  font-size: 1.25rem;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0;
+  font-style: italic;
+}
+
+.contentBody {
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.paragraph {
+  margin: 0 0 1.5rem 0;
+  color: #2a2a2a;
+}
+
+.paragraph strong {
+  color: #000;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+}
+
+.rightPage::-webkit-scrollbar {
+  width: 8px;
+}
+
+.rightPage::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.rightPage::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.rightPage::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 1024px) {
+  .openBook {
+    height: 500px;
+  }
+
+  .pageContent {
+    padding: 3rem 3rem 3rem 4rem;
+  }
+
+  .contentHeader h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .bookCard:hover .book {
+    transform: none;
+  }
+
+  .bookCover {
+    width: 240px;
+    height: 340px;
+  }
+
+  .overlay {
+    padding: 1rem;
+  }
+
+  .closeButton {
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  .openBook {
+    flex-direction: column;
+    height: auto;
+    max-height: 90vh;
+  }
+
+  .leftPage {
+    flex: none;
+    height: 300px;
+    width: 100%;
+  }
+
+  .pageCover {
+    border-radius: 4px 4px 0 0;
+  }
+
+  .spine {
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.3),
+      rgba(0, 0, 0, 0.15)
+    );
+  }
+
+  .spine::before {
+    width: 100%;
+    height: 1px;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+  }
+
+  .rightPage {
+    border-radius: 0 0 4px 4px;
+    max-height: calc(90vh - 320px);
+  }
+
+  .rightPage::before {
+    width: 100%;
+    height: 40px;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.1),
+      transparent
+    );
+  }
+
+  .pageContent {
+    padding: 3rem 2rem 2rem 2rem;
+  }
+
+  .contentHeader h2 {
+    font-size: 1.75rem;
+  }
+
+  .contentBody {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .bookCover {
+    width: 200px;
+    height: 280px;
+  }
+
+  .bookTitle {
+    font-size: 1.25rem;
+  }
+
+  .bookAuthor {
+    font-size: 0.9rem;
+  }
+
+  .leftPage {
+    height: 250px;
+  }
+
+  .contentHeader h2 {
+    font-size: 1.5rem;
+  }
+
+  .author {
+    font-size: 1rem;
+  }
+
+  .pageContent {
+    padding: 2rem 1.5rem;
+  }
+}

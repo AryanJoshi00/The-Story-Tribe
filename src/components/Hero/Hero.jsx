@@ -285,7 +285,17 @@ export default function Hero() {
         {/* Hero title: forced two-line structure — each span is block-level to prevent wrapping collapse */}
         <h1 className={styles.title}>
           <span className={styles.titleLine}>If you want to make waves,</span>
-          <span className={styles.titleLine}>tell a story.</span>
+          <span className={styles.titleLine}>tell a <span
+  style={{
+    fontStyle: "italic",
+    textDecoration: "underline",
+    textUnderlineOffset: "6px",
+    textDecorationThickness: "2px"
+  }}
+>
+  story
+</span>.
+</span>
         </h1>
         <p className={styles.subtitle}>
           Celebrate and explore the extraordinary power of storytelling across disciplines and genres.

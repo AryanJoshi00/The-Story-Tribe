@@ -7,6 +7,7 @@ import ComingSoon from './pages/ComingSoon'
 import Contact from './pages/Contact'
 import WorkshopsPage from './pages/WorkshopsPage'
 import About from './pages/About'
+import Books from './pages/Books'
 
 export default function App() {
   return (
@@ -17,7 +18,7 @@ export default function App() {
         <Route path="workshops" element={<WorkshopsPage />} />
         <Route path="youtube" element={<YouTube />} />
         <Route path="instagram" element={<Instagram />} />
-        <Route path="books" element={<ComingSoon />} />
+        <Route path="books" element={<Books />} />
         <Route path="public-speaking" element={<ComingSoon />} />
         <Route path="contact" element={<Contact />} />
         <Route path="about" element={<About />} />
