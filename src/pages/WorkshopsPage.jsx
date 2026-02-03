@@ -8,8 +8,7 @@ export default function WorkshopsPage() {
       <header className={styles.header}>
         <h1 className={styles.title}>Workshops</h1>
         <p className={styles.subheading}>
-          Learning in small groups: focused sessions on storytelling, communication, and craft.
-          Browse upcoming and past workshops below.
+          Join us to explore the power of storytelling in business, in life… and in being human.
         </p>
       </header>
 
@@ -36,6 +35,16 @@ export default function WorkshopsPage() {
         <div className={styles.grid}>
           {workshops.map((workshop) => (
             <article key={workshop.id} className={styles.card}>
+              {workshop.image && (
+                <div className={styles.imageContainer}>
+                  <img 
+                    src={workshop.image} 
+                    alt={workshop.title}
+                    className={styles.cardImage}
+                    loading="lazy"
+                  />
+                </div>
+              )}
               <h3 className={styles.cardTitle}>{workshop.title}</h3>
               <p className={styles.cardDescription}>{workshop.description}</p>
             </article>

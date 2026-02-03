@@ -47,55 +47,64 @@
   position: absolute;
   border-radius: 50%;
   background: #f5f5f0;
-  will-change: transform;
+  will-change: transform, opacity;
+  opacity: var(--base-opacity, 0.5);
 }
 
-/* Layer 1 — Far: visible within 1–2s, calm diagonal drift */
+/* Twinkle effect: subtle opacity pulsing (base → base * 1.6 range, max ~0.8) */
+@keyframes twinkle {
+  0%, 100% { 
+    opacity: var(--base-opacity, 0.5);
+  }
+  50% { 
+    opacity: calc(var(--base-opacity, 0.5) * 1.6);
+  }
+}
+
+/* Layer 1 — Far: random drift per star, visible within 1–2s */
 .starsFar .star {
-  animation: floatFar 16s ease-in-out infinite;
+  animation: floatRandom var(--float-duration, 12s) ease-in-out infinite, twinkle var(--twinkle-duration, 5s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s), var(--twinkle-delay, 0s);
 }
 
-@keyframes floatFar {
-  0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(3px, -3.5px); }
-  45% { transform: translate(-2.5px, 3px); }
-  70% { transform: translate(2px, 2.5px); }
-  88% { transform: translate(-1.5px, -2px); }
-}
-
-/* Layer 2 — Mid: clearly different speed, diagonal float */
+/* Layer 2 — Mid: random drift per star */
 .starsMid .star {
-  animation: floatMid 12s ease-in-out infinite;
+  animation: floatRandom var(--float-duration, 9s) ease-in-out infinite, twinkle var(--twinkle-duration, 5s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s), var(--twinkle-delay, 0s);
 }
 
-@keyframes floatMid {
-  0%, 100% { transform: translate(0, 0); }
-  25% { transform: translate(4px, -5px); }
-  50% { transform: translate(-3.5px, 4px); }
-  75% { transform: translate(3px, 3.5px); }
-  90% { transform: translate(-2px, -3px); }
-}
-
-/* Layer 3 — Foreground: most movement, floating particles */
+/* Layer 3 — Foreground: random drift per star */
 .starsNear .star {
-  animation: floatNear 8s ease-in-out infinite;
+  animation: floatRandom var(--float-duration, 6s) ease-in-out infinite, twinkle var(--twinkle-duration, 5s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s), var(--twinkle-delay, 0s);
 }
 
-@keyframes floatNear {
-  0%, 100% { transform: translate(0, 0); }
-  22% { transform: translate(5px, -6px); }
-  48% { transform: translate(-4px, 5px); }
-  72% { transform: translate(3.5px, 4px); }
-  88% { transform: translate(-3px, -4px); }
+/* Per-star random drift animation using CSS custom properties */
+@keyframes floatRandom {
+  0%, 100% { 
+    transform: translate(0, 0); 
+  }
+  20% { 
+    transform: translate(var(--drift1x, 0px), var(--drift1y, 0px)); 
+  }
+  45% { 
+    transform: translate(var(--drift2x, 0px), var(--drift2y, 0px)); 
+  }
+  70% { 
+    transform: translate(var(--drift3x, 0px), var(--drift3y, 0px)); 
+  }
+  88% { 
+    transform: translate(var(--drift4x, 0px), var(--drift4y, 0px)); 
+  }
 }
 
 /* Logo — overlay layer: right half of hero (60–70% zone), vertically aligned with headline block */
 .logoWrap {
   position: absolute;
-  left: calc(65% + 40px);
+  left: calc(72% + 55px);
   top: 50%;
   transform: translate(-50%, -50%);
-  width: clamp(660px, 52.5vw, 1000px);
+  width: clamp(528px, 47vw, 800px);
   z-index: 2.6;
   pointer-events: none;
   will-change: transform;
@@ -123,23 +132,45 @@
   }
 }
 
+/* Hero text container: block-level to allow natural text flow */
 .content {
   position: relative;
   z-index: 3;
   max-width: 42em;
   margin-right: auto;
+  padding-left: clamp(0.75rem, 1.5vw, 1.5rem);
+  display: block;
+  flex-shrink: 0;
 }
 
 .title {
-  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
   color: var(--text-primary);
   margin-bottom: 1.5rem;
   letter-spacing: -0.02em;
-  max-width: 16ch;
+  max-width: 32ch;
+  white-space: normal;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  transition: transform 0.3s ease;
 }
 
+/* Force two-line hero title: first line stays inline, second line breaks */
+.titleLine:first-child {
+  display: inline !important;
+  white-space: nowrap !important;
+}
+
+.titleLine:last-child {
+  display: block !important;
+  white-space: normal !important;
+  width: 100%;
+}
+
+
 .subtitle {
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-size: clamp(0.95rem, 1.35vw, 1.1rem);
   line-height: 1.7;
   color: var(--text-muted);
   max-width: 42ch;
@@ -148,12 +179,12 @@
 
 .cta {
   display: inline-block;
-  padding: 1rem 2rem;
+  padding: 0.8rem 1.6rem;
   background-color: var(--text-primary);
   color: var(--bg-base);
   font-weight: 600;
-  font-size: 1rem;
-  border-radius: 8px;
+  font-size: 0.9rem;
+  border-radius: 7px;
   border: 1px solid transparent;
   transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -180,6 +211,7 @@
   .content {
     margin-left: auto;
     margin-right: auto;
+    padding-left: 0;
   }
 
   .title {
@@ -251,6 +283,7 @@
   .title {
     margin-top: 0;
     margin-bottom: 18px;
+    max-width: 100%;
   }
 
   .subtitle {

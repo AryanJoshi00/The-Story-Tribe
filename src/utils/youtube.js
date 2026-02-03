@@ -16,3 +16,17 @@ export function getYouTubeThumbnailUrl(url, quality = 'hqdefault') {
   if (!id) return null
   return `https://img.youtube.com/vi/${id}/${quality}.jpg`
 }
+
+export async function fetchYouTubeTitle(url) {
+  if (!url) return null
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`,
+    )
+    if (!res.ok) return null
+    const data = await res.json()
+    return data?.title || null
+  } catch {
+    return null
+  }
+}

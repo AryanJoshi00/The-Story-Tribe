@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import styles from './Navbar.module.css'
 
 const navItems = [
   { path: '/', label: 'Home' },
+  { path: '/workshops', label: 'Workshops' },
   { path: '/courses', label: 'Courses' },
   {
     label: 'Content',
@@ -13,7 +14,6 @@ const navItems = [
     ],
   },
   { path: '/books', label: 'Books' },
-  { path: '/workshops', label: 'Workshops' },
   { path: '/about', label: 'About' },
   { path: '/contact', label: 'Contact' },
 ]
@@ -23,6 +23,8 @@ export default function Navbar() {
   const [contentOpen, setContentOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
+  const isContentActive =
+    location.pathname.startsWith('/youtube') || location.pathname.startsWith('/instagram')
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40)
@@ -56,7 +58,7 @@ export default function Navbar() {
               >
                 <button
                   type="button"
-                  className={styles.navLink}
+                  className={`${styles.navLink} ${isContentActive ? styles.navLinkActive : ''}`}
                   aria-expanded={contentOpen}
                   aria-haspopup="true"
                   onClick={() => setContentOpen((v) => !v)}
@@ -67,24 +69,28 @@ export default function Navbar() {
                   className={`${styles.dropdown} ${contentOpen ? styles.dropdownOpen : ''}`}
                 >
                   {item.dropdown.map((d) => (
-                    <Link
+                    <NavLink
                       key={d.path}
                       to={d.path}
-                      className={styles.dropdownLink}
+                      className={({ isActive }) =>
+                        `${styles.dropdownLink} ${isActive ? styles.dropdownLinkActiveNoUnderline : ''}`
+                      }
                     >
                       {d.label}
-                    </Link>
+                    </NavLink>
                   ))}
                 </div>
               </div>
             ) : (
-              <Link
+              <NavLink
                 key={item.path}
                 to={item.path}
-                className={styles.navLink}
+                className={({ isActive }) =>
+                  `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+                }
               >
                 {item.label}
-              </Link>
+              </NavLink>
             )
           )}
         </nav>
@@ -108,23 +114,27 @@ export default function Navbar() {
             <div key={item.label} className={styles.mobileDropdown}>
               <span className={styles.mobileNavLabel}>{item.label}</span>
               {item.dropdown.map((d) => (
-                <Link
+                <NavLink
                   key={d.path}
                   to={d.path}
-                  className={styles.mobileLink}
+                  className={({ isActive }) =>
+                    `${styles.mobileLink} ${isActive ? styles.mobileLinkActive : ''}`
+                  }
                 >
                   {d.label}
-                </Link>
+                </NavLink>
               ))}
             </div>
           ) : (
-            <Link
+            <NavLink
               key={item.path}
               to={item.path}
-              className={styles.mobileLink}
+              className={({ isActive }) =>
+                `${styles.mobileLink} ${isActive ? styles.mobileLinkActive : ''}`
+              }
             >
               {item.label}
-            </Link>
+            </NavLink>
           )
         )}
       </div>

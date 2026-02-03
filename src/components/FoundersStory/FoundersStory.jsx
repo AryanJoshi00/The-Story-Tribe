@@ -8,19 +8,10 @@ export default function FoundersStory() {
         <div className={styles.contentBlock}>
           <p className={styles.label}>OUR JOURNEY</p>
           <h2 id="founder-heading" className={styles.heading}>
-            Founder's Story
+            Meet the Storyteller
           </h2>
           <p className={styles.text}>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-            enim ad minim veniam, quis nostrud exercitation ullamco laboris
-            nisi ut aliquip ex ea commodo consequat.
-          </p>
-          <p className={styles.text}>
-            Duis aute irure dolor in reprehenderit in voluptate velit esse
-            cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-            cupidatat non proident, sunt in culpa qui officia deserunt mollit
-            anim id est laborum.
+            Hi, I’m Yogesh Kamath, founder of The Story Tribe. What began as a fascination with how stories move people slowly grew into a space where storytelling is explored as a way of thinking, creating, and connecting. Through workshops, conversations, and shared learning, The Story Tribe brings people together to experience how stories can change the way we see our work and the world around us.
           </p>
           <Link to="/about" className={styles.cta}>
             Read Our Story

@@ -81,30 +81,67 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .card {
   background-color: var(--card-bg);
   border: 1px solid var(--border-subtle);
-  padding: 1.75rem;
-  transition: border-color 0.25s ease;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card:hover {
   border-color: var(--border-hover);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.imageContainer {
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease-out;
+}
+
+.card:hover .cardImage {
+  transform: scale(1.05);
 }
 
 .cardTitle {
   font-size: 1.125rem;
   font-weight: 600;
   margin-bottom: 0.75rem;
+  padding: 1.25rem 1.75rem 0.75rem;
   color: var(--text-primary);
+  line-height: 1.3;
 }
 
 .cardDescription {
   font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--text-muted);
+  padding: 0 1.75rem 1.75rem;
 }

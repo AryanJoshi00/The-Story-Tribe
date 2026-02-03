@@ -80,6 +80,26 @@
   transform-origin: left;
 }
 
+.navLinkActive,
+.dropdownLinkActive {
+  color: var(--color-accent) !important;
+}
+
+.navLinkActive::after,
+.dropdownLinkActive::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* IG + YT active dropdown links — yellow text only, no underline */
+.dropdownLinkActiveNoUnderline {
+  color: var(--color-accent) !important;
+}
+
+.dropdownLinkActiveNoUnderline::after {
+  transform: scaleX(0) !important;
+}
+
 .navLink {
   background: none;
   font: inherit;
@@ -184,6 +204,10 @@
   padding: 0.5rem 0;
 }
 
+.mobileLinkActive {
+  color: var(--color-accent) !important;
+}
+
 .mobileNavLabel {
   font-weight: 600;
   margin-top: 0.5rem;
@@ -216,9 +240,14 @@
 }
 
 :global([data-theme="light"]) .header:not(.scrolled) .logo,
-:global([data-theme="light"]) .header:not(.scrolled) .navLink,
-:global([data-theme="light"]) .header:not(.scrolled) .dropdownLink {
+:global([data-theme="light"]) .header:not(.scrolled) .navLink:not(.navLinkActive),
+:global([data-theme="light"]) .header:not(.scrolled) .dropdownLink:not(.dropdownLinkActive) {
   color: #ffffff;
+}
+
+:global([data-theme="light"]) .header:not(.scrolled) .navLinkActive,
+:global([data-theme="light"]) .header:not(.scrolled) .dropdownLinkActive {
+  color: var(--color-accent) !important;
 }
 
 :global([data-theme="light"]) .header:not(.scrolled) .hamburger span {

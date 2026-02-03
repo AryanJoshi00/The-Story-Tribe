@@ -72,8 +72,11 @@ export default function Instagram() {
     <main className={styles.page} aria-label="The Story Gallery — Instagram">
       <section className={styles.section} aria-labelledby="instagram-gallery-title">
         <h1 id="instagram-gallery-title" className={styles.sectionTitle}>
-          The Story Gallery
+          Stories beyond scrolling
         </h1>
+        <p className={styles.sectionDesc}>
+          Pause mid-scroll to watch stories, facts, ideas, observations, and theories made simple, engaging, and fun to explore, all on Instagram.
+        </p>
         <ul className={styles.grid}>
           {instagramReels.map((reel) => (
             <ReelCard key={reel.url} reel={reel} preview={previews[reel.url]} />

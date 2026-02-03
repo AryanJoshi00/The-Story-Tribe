@@ -51,27 +51,123 @@
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
   display: flex;
   flex-direction: column;
-  transition: transform 0.55s ease-out,
-              opacity 0.55s ease-out,
-              box-shadow 0.55s ease-out;
-  will-change: transform, opacity;
-  transform-origin: center center;
+  left: 50%;
   top: 50%;
   margin-top: -240px;
+  transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 400ms cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+  transform-origin: center center;
+  pointer-events: none;
 }
 
-.card.active {
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+/* Center card - highlighted, scaled up */
+.card.center {
+  transform: translateX(-50%) scale(1.1);
   opacity: 1;
+  z-index: 10;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+  pointer-events: auto;
 }
 
-.card.active:hover .imagePlaceholder {
-  transform: scale(1.05) translateX(0);
+/* Left preview card - smaller, reduced opacity */
+.card.left {
+  transform: translateX(calc(-50% - 408px)) scale(0.9);
+  opacity: 0.65;
+  z-index: 1;
 }
 
-.card.inactive {
-  filter: blur(1px);
-  opacity: 0.85;
+/* Right preview card - smaller, reduced opacity */
+.card.right {
+  transform: translateX(calc(-50% + 408px)) scale(0.9);
+  opacity: 0.65;
+  z-index: 1;
+}
+
+/* Moving from center to left (scrolling right/next) */
+.card.moving-to-left {
+  transform: translateX(calc(-50% - 408px)) scale(0.9);
+  opacity: 0.65;
+  z-index: 1;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Moving from center to right (scrolling left/prev) */
+.card.moving-to-right {
+  transform: translateX(calc(-50% + 408px)) scale(0.9);
+  opacity: 0.65;
+  z-index: 1;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Moving from right to center (scrolling right/next) */
+.card.moving-to-center {
+  transform: translateX(-50%) scale(1.1);
+  opacity: 1;
+  z-index: 10;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+  pointer-events: auto;
+}
+
+/* Exiting to right (scrolling left/prev) */
+.card.exiting-right {
+  transform: translateX(calc(-50% + 150%)) scale(0.9);
+  opacity: 0;
+  z-index: 1;
+}
+
+/* Exiting to left (scrolling right/next) */
+.card.exiting-left {
+  transform: translateX(calc(-50% - 150%)) scale(0.9);
+  opacity: 0;
+  z-index: 1;
+}
+
+/* Entering from right: initial (no transition), then animates to .entering-from-right */
+.card.entering-from-right-initial {
+  transform: translateX(calc(-50% + 816px)) scale(0.9);
+  opacity: 0.65;
+  z-index: 5;
+  transition: none;
+}
+
+.card.entering-from-right {
+  transform: translateX(calc(-50% + 408px)) scale(0.9);
+  opacity: 0.65;
+  z-index: 5;
+}
+
+/* Entering from left: initial (no transition), then animates to .entering-from-left */
+.card.entering-from-left-initial {
+  transform: translateX(calc(-50% - 816px)) scale(0.9);
+  opacity: 0.65;
+  z-index: 5;
+  transition: none;
+}
+
+.card.entering-from-left {
+  transform: translateX(calc(-50% - 408px)) scale(0.9);
+  opacity: 0.65;
+  z-index: 5;
+}
+
+/* Hidden off-screen left */
+.card.hidden-left {
+  transform: translateX(calc(-50% - 150%)) scale(0.9);
+  opacity: 0;
+  z-index: 0;
+}
+
+/* Hidden off-screen right */
+.card.hidden-right {
+  transform: translateX(calc(-50% + 150%)) scale(0.9);
+  opacity: 0;
+  z-index: 0;
+}
+
+.card.center:hover .cardImage {
+  transform: scale(1.05);
 }
 
 .imageContainer {
@@ -89,6 +185,15 @@
   will-change: transform;
   border-radius: 16px 16px 0 0;
   transform: translateX(0);
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease-out;
+  will-change: transform;
+  border-radius: 16px 16px 0 0;
 }
 
 .cardTitle {
@@ -126,10 +231,15 @@
   padding: 0;
 }
 
-.arrowButton:hover {
+.arrowButton:hover:not(:disabled) {
   background-color: var(--text-primary);
   color: var(--bg-base);
   transform: translateY(-50%) scale(1.1);
+}
+
+.arrowButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .arrowLeft {
@@ -197,28 +307,64 @@
     min-height: 460px;
   }
 
-  .card.active,
-  .card.cardCenter.active {
-    transform: translateX(-50%) scale(1.05) !important;
+  /* Center card on mobile */
+  .card.center {
+    transform: translateX(-50%) scale(1.05);
   }
 
-  .card.inactive {
-    filter: blur(0.5px);
+  /* Left card on mobile */
+  .card.left {
+    transform: translateX(calc(-50% - 100vw)) scale(0.9);
   }
 
-  .card.cardLeft {
-    transform: translateX(calc(-50% - 100vw)) scale(0.9) !important;
+  /* Right card on mobile */
+  .card.right {
+    transform: translateX(calc(-50% + 100vw)) scale(0.9);
   }
 
-  .card.cardRight {
-    transform: translateX(calc(-50% + 100vw)) scale(0.9) !important;
+  /* Mobile: use viewport width for slide distances */
+  .card.moving-to-left {
+    transform: translateX(calc(-50% - 100vw)) scale(0.9);
   }
 
-  .card.cardExitingLeft,
-  .card.cardHiddenRight {
-    transform: translateX(calc(-50% - 100vw)) scale(0.9) !important;
-    opacity: 0;
-    pointer-events: none;
+  .card.moving-to-right {
+    transform: translateX(calc(-50% + 100vw)) scale(0.9);
+  }
+
+  .card.moving-to-center {
+    transform: translateX(-50%) scale(1.05);
+  }
+
+  .card.exiting-right {
+    transform: translateX(calc(-50% + 150vw)) scale(0.9);
+  }
+
+  .card.exiting-left {
+    transform: translateX(calc(-50% - 150vw)) scale(0.9);
+  }
+
+  .card.hidden-left {
+    transform: translateX(calc(-50% - 150vw)) scale(0.9);
+  }
+
+  .card.hidden-right {
+    transform: translateX(calc(-50% + 150vw)) scale(0.9);
+  }
+
+  .card.entering-from-right-initial {
+    transform: translateX(calc(-50% + 200vw)) scale(0.9);
+  }
+
+  .card.entering-from-right {
+    transform: translateX(calc(-50% + 100vw)) scale(0.9);
+  }
+
+  .card.entering-from-left-initial {
+    transform: translateX(calc(-50% - 200vw)) scale(0.9);
+  }
+
+  .card.entering-from-left {
+    transform: translateX(calc(-50% - 100vw)) scale(0.9);
   }
 
   .arrowButton {

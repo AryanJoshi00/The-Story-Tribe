@@ -12,10 +12,10 @@ const HERO_PARALLAX_MID = 115
 const HERO_PARALLAX_NEAR = 200
 const LOGO_PARALLAX_UP = 12
 
-/* Cursor parallax: far subtle, mid moderate, near strongest. Clamped; desktop only. */
-const CURSOR_FAR = 4
-const CURSOR_MID = 12
-const CURSOR_NEAR = 24
+/* Cursor parallax: far subtle, mid moderate, near strongest. Increased strength for more alive feel. Clamped; desktop only. */
+const CURSOR_FAR = 8
+const CURSOR_MID = 20
+const CURSOR_NEAR = 40
 const CURSOR_LERP = 0.08
 const CURSOR_CLAMP = 1
 
@@ -176,7 +176,7 @@ export default function Hero() {
 
       {/* Layer 1 — Far: very slow, almost static */}
       <div ref={farRef} className={`${styles.starsLayer} ${styles.starsFar}`}>
-        {farStars.map(({ id, left, top, size, opacity, delay, duration }) => (
+        {farStars.map(({ id, left, top, size, opacity, delay, duration, twinkleDelay, twinkleDuration, drift1x, drift1y, drift2x, drift2y, drift3x, drift3y, drift4x, drift4y }) => (
           <span
             key={id}
             className={styles.star}
@@ -187,9 +187,19 @@ export default function Hero() {
               height: size,
               minWidth: size,
               minHeight: size,
-              opacity,
-              animationDelay: `${delay}s`,
-              animationDuration: `${duration}s`,
+              '--base-opacity': opacity,
+              '--float-delay': `${delay}s`,
+              '--float-duration': `${duration}s`,
+              '--twinkle-delay': `${twinkleDelay}s`,
+              '--twinkle-duration': `${twinkleDuration}s`,
+              '--drift1x': `${drift1x}px`,
+              '--drift1y': `${drift1y}px`,
+              '--drift2x': `${drift2x}px`,
+              '--drift2y': `${drift2y}px`,
+              '--drift3x': `${drift3x}px`,
+              '--drift3y': `${drift3y}px`,
+              '--drift4x': `${drift4x}px`,
+              '--drift4y': `${drift4y}px`,
             }}
             aria-hidden
           />
@@ -198,7 +208,7 @@ export default function Hero() {
 
       {/* Layer 2 — Mid: subtle float + light parallax */}
       <div ref={midRef} className={`${styles.starsLayer} ${styles.starsMid}`}>
-        {midStars.map(({ id, left, top, size, opacity, delay, duration }) => (
+        {midStars.map(({ id, left, top, size, opacity, delay, duration, twinkleDelay, twinkleDuration, drift1x, drift1y, drift2x, drift2y, drift3x, drift3y, drift4x, drift4y }) => (
           <span
             key={id}
             className={styles.star}
@@ -209,9 +219,19 @@ export default function Hero() {
               height: size,
               minWidth: size,
               minHeight: size,
-              opacity,
-              animationDelay: `${delay}s`,
-              animationDuration: `${duration}s`,
+              '--base-opacity': opacity,
+              '--float-delay': `${delay}s`,
+              '--float-duration': `${duration}s`,
+              '--twinkle-delay': `${twinkleDelay}s`,
+              '--twinkle-duration': `${twinkleDuration}s`,
+              '--drift1x': `${drift1x}px`,
+              '--drift1y': `${drift1y}px`,
+              '--drift2x': `${drift2x}px`,
+              '--drift2y': `${drift2y}px`,
+              '--drift3x': `${drift3x}px`,
+              '--drift3y': `${drift3y}px`,
+              '--drift4x': `${drift4x}px`,
+              '--drift4y': `${drift4y}px`,
             }}
             aria-hidden
           />
@@ -220,7 +240,7 @@ export default function Hero() {
 
       {/* Layer 3 — Foreground: slightly faster */}
       <div ref={nearRef} className={`${styles.starsLayer} ${styles.starsNear}`}>
-        {nearStars.map(({ id, left, top, size, opacity, delay, duration }) => (
+        {nearStars.map(({ id, left, top, size, opacity, delay, duration, twinkleDelay, twinkleDuration, drift1x, drift1y, drift2x, drift2y, drift3x, drift3y, drift4x, drift4y }) => (
           <span
             key={id}
             className={styles.star}
@@ -231,9 +251,19 @@ export default function Hero() {
               height: size,
               minWidth: size,
               minHeight: size,
-              opacity,
-              animationDelay: `${delay}s`,
-              animationDuration: `${duration}s`,
+              '--base-opacity': opacity,
+              '--float-delay': `${delay}s`,
+              '--float-duration': `${duration}s`,
+              '--twinkle-delay': `${twinkleDelay}s`,
+              '--twinkle-duration': `${twinkleDuration}s`,
+              '--drift1x': `${drift1x}px`,
+              '--drift1y': `${drift1y}px`,
+              '--drift2x': `${drift2x}px`,
+              '--drift2y': `${drift2y}px`,
+              '--drift3x': `${drift3x}px`,
+              '--drift3y': `${drift3y}px`,
+              '--drift4x': `${drift4x}px`,
+              '--drift4y': `${drift4y}px`,
             }}
             aria-hidden
           />
@@ -252,14 +282,15 @@ export default function Hero() {
 
       {/* Content layer: headline + description + CTA (left-aligned) */}
       <div className={styles.content}>
+        {/* Hero title: forced two-line structure — each span is block-level to prevent wrapping collapse */}
         <h1 className={styles.title}>
-          Lorem Ipsum Dolor Sit Amet
+          <span className={styles.titleLine}>If you want to make waves,</span>
+          <span className={styles.titleLine}>tell a story.</span>
         </h1>
         <p className={styles.subtitle}>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua.
+          Celebrate and explore the extraordinary power of storytelling across disciplines and genres.
         </p>
-        <Link to="/courses" className={styles.cta}>
+        <Link to="/workshops" className={styles.cta}>
           Explore The Story Tribe
         </Link>
       </div>

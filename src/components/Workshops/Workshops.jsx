@@ -1,92 +1,19 @@
-import { useRef, useEffect, useState, useCallback } from 'react'
+import { useRef, useEffect, useState, useCallback, useMemo, useLayoutEffect } from 'react'
 import styles from './Workshops.module.css'
+import { workshops as allWorkshops } from '../../data/workshops'
 
-const workshops = [
-  {
-    id: 1,
-    title: 'Lorem Ipsum Workshop One',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
-  },
-  {
-    id: 2,
-    title: 'Lorem Ipsum Workshop Two',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
-  },
-  {
-    id: 3,
-    title: 'Lorem Ipsum Workshop Three',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
-  },
-  {
-    id: 4,
-    title: 'Lorem Ipsum Workshop Four',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
-  },
-  {
-    id: 5,
-    title: 'Lorem Ipsum Workshop Five',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
-  },
-]
+const CARD_OFFSET_PX = 408
+const TRANSITION_MS = 400
+const EASING = 'cubic-bezier(0.4, 0, 0.2, 1)'
+const SWIPE_THRESHOLD_PX = 60
 
-function WorkshopCard({ title, description, position, isActive, index }) {
-  const getCardStyle = () => {
-    if (position === 'center') {
-      return {
-        left: '50%',
-        transform: 'translateX(-50%) scale(1.1)',
-        opacity: 1,
-        zIndex: 10,
-      }
-    } else if (position === 'left') {
-      return {
-        left: '50%',
-        transform: 'translateX(calc(-50% - 408px)) scale(0.9)',
-        opacity: 0.65,
-        zIndex: 1,
-      }
-    } else if (position === 'right') {
-      return {
-        left: '50%',
-        transform: 'translateX(calc(-50% + 408px)) scale(0.9)',
-        opacity: 0.65,
-        zIndex: 1,
-      }
-    } else if (position === 'exiting-left') {
-      return {
-        left: '50%',
-        transform: 'translateX(calc(-50% - 816px)) scale(0.9)',
-        opacity: 0,
-        zIndex: 0,
-        pointerEvents: 'none',
-      }
-    } else {
-      return {
-        left: '50%',
-        transform: 'translateX(calc(-50% + 816px)) scale(0.9)',
-        opacity: 0,
-        zIndex: 0,
-        pointerEvents: 'none',
-      }
-    }
-  }
+const featuredWorkshops = allWorkshops.filter(w => w.featured === true)
 
-  const style = getCardStyle()
-  const positionClass = {
-    center: styles.cardCenter,
-    left: styles.cardLeft,
-    right: styles.cardRight,
-    'exiting-left': styles.cardExitingLeft,
-    'hidden-right': styles.cardHiddenRight,
-  }[position]
-
+function WorkshopCard({ title, description, image, position }) {
   return (
-    <article 
-      className={`${styles.card} ${positionClass} ${isActive ? styles.active : styles.inactive}`}
-      style={style}
-    >
+    <article className={`${styles.card} ${styles[position]}`}>
       <div className={styles.imageContainer}>
-        <div className={styles.imagePlaceholder} />
+        <img src={image} alt={title} className={styles.cardImage} loading="lazy" />
       </div>
       <h3 className={styles.cardTitle}>{title}</h3>
       <p className={styles.cardDesc}>{description}</p>
@@ -96,126 +23,185 @@ function WorkshopCard({ title, description, position, isActive, index }) {
 
 export default function Workshops() {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
-  const autoScrollIntervalRef = useRef(null)
-  const resumeTimeoutRef = useRef(null)
-  const containerRef = useRef(null)
+  const [direction, setDirection] = useState(null)
+  const [isAnimating, setIsAnimating] = useState(false)
+  const [transitionPhase, setTransitionPhase] = useState(null)
+  const prevActiveIndexRef = useRef(0)
+  const touchStartX = useRef(0)
+  const carouselRef = useRef(null)
 
-  const getCardPosition = useCallback((index) => {
-    const total = workshops.length
-    const prevIndex = (activeIndex - 1 + total) % total
-    const nextIndex = (activeIndex + 1) % total
-    const exitingIndex = (activeIndex - 2 + total) % total
+  const workshops = useMemo(() => featuredWorkshops, [])
 
-    if (index === activeIndex) return 'center'
-    if (index === prevIndex) return 'left'
-    if (index === nextIndex) return 'right'
-    if (index === exitingIndex) return 'exiting-left'
-    return 'hidden-right'
-  }, [activeIndex])
+  const getCardPosition = useCallback(
+    (index) => {
+      const total = workshops.length
+      const prevIndex = (activeIndex - 1 + total) % total
+      const nextIndex = (activeIndex + 1) % total
+
+      if (direction === null) {
+        if (index === activeIndex) return 'center'
+        if (index === prevIndex) return 'left'
+        if (index === nextIndex) return 'right'
+        const diff = (index - activeIndex + total) % total
+        return diff <= total / 2 ? 'hidden-left' : 'hidden-right'
+      }
+
+      const oldCenter = prevActiveIndexRef.current
+      const oldRight = (prevActiveIndexRef.current + 1) % total
+      const oldLeft = (prevActiveIndexRef.current - 1 + total) % total
+      const enteringFromRightIndex = (activeIndex + 1) % total
+      const enteringFromLeftIndex = (activeIndex - 1 + total) % total
+
+      if (direction === 'right') {
+        if (index === oldLeft) return 'exiting-left'
+        if (index === oldCenter) return 'moving-to-left'
+        if (index === oldRight) return 'moving-to-center'
+        if (index === enteringFromRightIndex) {
+          return transitionPhase === 'from' ? 'entering-from-right-initial' : 'entering-from-right'
+        }
+        const diff = (index - activeIndex + total) % total
+        return diff <= total / 2 ? 'hidden-left' : 'hidden-right'
+      }
+
+      if (direction === 'left') {
+        if (index === oldRight) return 'exiting-right'
+        if (index === oldCenter) return 'moving-to-right'
+        if (index === oldLeft) return 'moving-to-center'
+        if (index === enteringFromLeftIndex) {
+          return transitionPhase === 'from' ? 'entering-from-left-initial' : 'entering-from-left'
+        }
+        const diff = (index - activeIndex + total) % total
+        return diff <= total / 2 ? 'hidden-left' : 'hidden-right'
+      }
+
+      return 'hidden-left'
+    },
+    [activeIndex, direction, transitionPhase, workshops]
+  )
 
   const goToNext = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % workshops.length)
-  }, [])
+    if (isAnimating || workshops.length === 0) return
+    const total = workshops.length
+    setIsAnimating(true)
+    setDirection('right')
+    setTransitionPhase('from')
+    setActiveIndex((prev) => {
+      prevActiveIndexRef.current = prev
+      return (prev + 1) % total
+    })
+  }, [isAnimating, workshops.length])
 
-  const handleUserInteraction = useCallback(() => {
-    setIsPaused(true)
-    
-    if (resumeTimeoutRef.current) {
-      clearTimeout(resumeTimeoutRef.current)
-    }
-    
-    resumeTimeoutRef.current = setTimeout(() => {
-      setIsPaused(false)
-      resumeTimeoutRef.current = null
-    }, 5000)
-  }, [])
+  const goToPrev = useCallback(() => {
+    if (isAnimating || workshops.length === 0) return
+    const total = workshops.length
+    setIsAnimating(true)
+    setDirection('left')
+    setTransitionPhase('from')
+    setActiveIndex((prev) => {
+      prevActiveIndexRef.current = prev
+      return (prev - 1 + total) % total
+    })
+  }, [isAnimating, workshops.length])
 
-  const startAutoScroll = useCallback(() => {
-    if (autoScrollIntervalRef.current) return
+  useLayoutEffect(() => {
+    if (direction === null || transitionPhase !== 'from') return
+    const id = requestAnimationFrame(() => {
+      requestAnimationFrame(() => setTransitionPhase('to'))
+    })
+    return () => cancelAnimationFrame(id)
+  }, [direction, transitionPhase])
 
-    autoScrollIntervalRef.current = setInterval(() => {
-      if (!isPaused) {
+  useEffect(() => {
+    if (transitionPhase !== 'to') return
+    const t = setTimeout(() => {
+      setDirection(null)
+      setTransitionPhase(null)
+      setIsAnimating(false)
+    }, TRANSITION_MS)
+    return () => clearTimeout(t)
+  }, [transitionPhase])
+
+  const handleDotClick = useCallback(
+    (index) => {
+      if (isAnimating || index === activeIndex) return
+      const total = workshops.length
+      const prevIdx = (activeIndex - 1 + total) % total
+      const nextIdx = (activeIndex + 1) % total
+      if (index === prevIdx) {
+        goToPrev()
+      } else if (index === nextIdx) {
         goToNext()
+      } else {
+        prevActiveIndexRef.current = activeIndex
+        setActiveIndex(index)
       }
-    }, 3000)
-  }, [isPaused, goToNext])
+    },
+    [isAnimating, activeIndex, workshops.length, goToNext, goToPrev]
+  )
 
-  const stopAutoScroll = useCallback(() => {
-    if (autoScrollIntervalRef.current) {
-      clearInterval(autoScrollIntervalRef.current)
-      autoScrollIntervalRef.current = null
-    }
+  const handleTouchStart = useCallback((e) => {
+    touchStartX.current = e.touches[0].clientX
   }, [])
 
-  useEffect(() => {
-    startAutoScroll()
-    return () => {
-      stopAutoScroll()
-      if (resumeTimeoutRef.current) {
-        clearTimeout(resumeTimeoutRef.current)
+  const handleTouchEnd = useCallback(
+    (e) => {
+      if (isAnimating) return
+      const endX = e.changedTouches[0].clientX
+      const deltaX = touchStartX.current - endX
+      if (Math.abs(deltaX) >= SWIPE_THRESHOLD_PX) {
+        if (deltaX > 0) goToNext()
+        else goToPrev()
       }
-    }
-  }, [startAutoScroll, stopAutoScroll])
+    },
+    [isAnimating, goToNext, goToPrev]
+  )
 
-  useEffect(() => {
-    if (isPaused) {
-      stopAutoScroll()
-    } else {
-      startAutoScroll()
-    }
-  }, [isPaused, startAutoScroll, stopAutoScroll])
-
-  const handleNextClick = () => {
-    goToNext()
-    handleUserInteraction()
-  }
-
-  const handleDotClick = (index) => {
-    setActiveIndex(index)
-    handleUserInteraction()
-  }
+  const total = workshops.length
+  const prevIndex = (activeIndex - 1 + total) % total
+  const nextIndex = (activeIndex + 1) % total
+  const canGoPrev = !isAnimating && total > 0
+  const canGoNext = !isAnimating && total > 0
 
   return (
-    <section className={styles.section} aria-labelledby="workshops-heading" ref={containerRef}>
+    <section className={styles.section} aria-labelledby="workshops-heading">
       <h2 id="workshops-heading" className={styles.heading}>
         Workshops
       </h2>
       <div className={styles.carouselWrapper}>
         <button
-          className={`${styles.arrowButton} ${styles.arrowLeft}`}
-          onClick={() => {
-            // allow manual backward navigation only
-            setActiveIndex((prev) => (prev - 1 + workshops.length) % workshops.length)
-            handleUserInteraction()
-          }}
+          type="button"
+          className={styles.arrowButton + ' ' + styles.arrowLeft}
+          onClick={goToPrev}
+          disabled={!canGoPrev}
           aria-label="Previous workshop"
-          onMouseEnter={handleUserInteraction}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M15 18l-6-6 6-6" />
           </svg>
         </button>
-        <div className={styles.carousel}>
-          {workshops.map((workshop, index) => {
-            const position = getCardPosition(index)
-            return (
-              <WorkshopCard
-                key={workshop.id}
-                title={workshop.title}
-                description={workshop.description}
-                position={position}
-                isActive={index === activeIndex}
-                index={index}
-              />
-            )
-          })}
+        <div
+          ref={carouselRef}
+          className={styles.carousel}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          role="list"
+        >
+          {workshops.map((workshop, index) => (
+            <WorkshopCard
+              key={workshop.id}
+              title={workshop.title}
+              description={workshop.description}
+              image={workshop.image}
+              position={getCardPosition(index)}
+            />
+          ))}
         </div>
         <button
-          className={`${styles.arrowButton} ${styles.arrowRight}`}
-          onClick={handleNextClick}
+          type="button"
+          className={styles.arrowButton + ' ' + styles.arrowRight}
+          onClick={goToNext}
+          disabled={!canGoNext}
           aria-label="Next workshop"
-          onMouseEnter={handleUserInteraction}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 18l6-6-6-6" />
@@ -223,17 +209,15 @@ export default function Workshops() {
         </button>
         <div className={styles.dots}>
           {workshops.map((_, index) => {
-            const total = workshops.length
-            const prevIndex = (activeIndex - 1 + total) % total
-            const nextIndex = (activeIndex + 1) % total
             const isActive = index === activeIndex
             const isNeighbor = index === prevIndex || index === nextIndex
-
             return (
               <button
                 key={index}
+                type="button"
                 className={`${styles.dot} ${isActive ? styles.dotActive : isNeighbor ? styles.dotNeighbor : styles.dotInactive}`}
                 onClick={() => handleDotClick(index)}
+                disabled={isAnimating}
                 aria-label={`Go to workshop ${index + 1}`}
               />
             )
