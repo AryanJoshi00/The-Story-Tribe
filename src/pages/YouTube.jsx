@@ -62,7 +62,9 @@ function VideoCard({ video, index, title }) {
 
 export default function YouTube() {
   const hasVideos = youtubeVideos && youtubeVideos.length > 0
-  const featuredVideo = hasVideos ? youtubeVideos[0] : null
+  const featuredVideo = hasVideos
+    ? youtubeVideos.find((v) => v.featured === true) || youtubeVideos[0]
+    : null
   const [titles, setTitles] = useState({})
 
   useEffect(() => {

@@ -1,7 +1,9 @@
 /**
  * Single source of truth for YouTube and Instagram content.
  * Add or remove items here — YouTube and Instagram pages render from these arrays.
- * No layout or component code changes needed; new links appear automatically.
+ *
+ * YouTube featured video: set featured: true on the video you want in the hero.
+ * If none have featured: true, the first video in the array is used.
  */
 
 export const youtubeVideos = [
@@ -20,6 +22,7 @@ export const youtubeVideos = [
   {
     id: 4,
     url: 'https://youtube.com/shorts/V2XdI_JOEYU?si=IS7eJnQxOK3OJxGj',
+    featured: true, // <-- change to true on the video you want as featured 
   },
   {
     id: 5,
