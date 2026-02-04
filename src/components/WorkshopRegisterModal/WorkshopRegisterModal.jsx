@@ -47,6 +47,23 @@ export default function WorkshopRegisterModal({ open, onClose, workshopTitle }) 
     if (e.target === e.currentTarget) onClose()
   }
 
+  const sendEmail = () =>
+    emailjs.send(
+      serviceId,
+      templateId,
+      {
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        ...(workshopTitle ? { workshop: workshopTitle } : {}),
+      },
+      publicKey
+    )
+
+  const isNetworkError = (err) =>
+    err?.message === 'Failed to fetch' ||
+    (err?.name === 'TypeError' && typeof err?.message === 'string' && err.message.toLowerCase().includes('fetch'))
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (sending || submitted || !isValid) return
@@ -59,34 +76,43 @@ export default function WorkshopRegisterModal({ open, onClose, workshopTitle }) 
 
     setSending(true)
     setMessage(null)
-    try {
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          ...(workshopTitle ? { workshop: workshopTitle } : {}),
-        },
-        publicKey
-      )
-      setSubmitted(true)
-      setIsSuccess(true)
-      setMessage('Registration successful! Please check your email for confirmation.')
-      setName('')
-      setEmail('')
-      setPhone('')
-      setTimeout(() => {
-        onClose()
-      }, 2200)
-    } catch (err) {
-      console.error('EmailJS error:', err)
-      setIsSuccess(false)
-      setMessage('Something went wrong. Please try again.')
-    } finally {
-      setSending(false)
+    const maxAttempts = 2
+    let lastError
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        await sendEmail()
+        setSending(false)
+        setSubmitted(true)
+        setIsSuccess(true)
+        setMessage('Registration successful! Please check your email for confirmation.')
+        setName('')
+        setEmail('')
+        setPhone('')
+        setTimeout(() => {
+          onClose()
+        }, 2200)
+        return
+      } catch (err) {
+        lastError = err
+        if (process.env.NODE_ENV !== 'production') {
+          console.error('EmailJS error:', err)
+        }
+        if (attempt < maxAttempts && isNetworkError(err)) {
+          await new Promise((r) => setTimeout(r, 800))
+          continue
+        }
+        break
+      }
     }
+
+    setIsSuccess(false)
+    setMessage(
+      isNetworkError(lastError)
+        ? 'Connection error. Please check your internet and try again.'
+        : 'Something went wrong. Please try again.'
+    )
+    setSending(false)
   }
 
   if (!open) return null
