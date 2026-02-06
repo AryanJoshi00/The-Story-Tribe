@@ -1,6 +1,6 @@
 .section {
   padding: clamp(6rem, 12vw, 10rem) var(--container-padding);
-  background-color: var(--bg-base);
+  background-color: transparent;
 }
 
 .container {

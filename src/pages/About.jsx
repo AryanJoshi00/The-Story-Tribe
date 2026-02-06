@@ -17,6 +17,10 @@ export default function About() {
               width={600}
               height={800}
             />
+            <div className={styles.caption}>
+              <span className={styles.captionName}>Yogesh Kamath</span>
+              <span className={styles.captionRole}>Co-founder, The Story Tribe</span>
+            </div>
           </div>
           <div className={styles.contentBlock}>
               <p className={styles.text}>

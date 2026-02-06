@@ -77,18 +77,25 @@ export default function Hero() {
       const rawProgress = Math.min(1, scrollY / heroHeight)
       const progress = easeParallax(rawProgress)
 
+      /* Cursor influence only while hero is in view; stop as soon as user scrolls past */
+      const heroInView = heroRect && heroRect.bottom > 0 && heroRect.top < window.innerHeight
+      if (!heroInView) {
+        cursorTargetRef.current.x = 0
+        cursorTargetRef.current.y = 0
+      }
+
       const farY = progress * HERO_PARALLAX_FAR
       const midY = progress * HERO_PARALLAX_MID
       const nearY = progress * HERO_PARALLAX_NEAR
       const logoY = progress <= 1 ? -progress * LOGO_PARALLAX_UP : -LOGO_PARALLAX_UP
 
-      /* Cursor parallax: smoothed, clamped; stars move in cursor direction (depth feel) */
+      /* Cursor parallax: smoothed, clamped; only applied when heroInView */
       const target = cursorTargetRef.current
       const cur = cursorSmoothedRef.current
       cur.x += (target.x - cur.x) * CURSOR_LERP
       cur.y += (target.y - cur.y) * CURSOR_LERP
-      const cx = Math.max(-CURSOR_CLAMP, Math.min(CURSOR_CLAMP, cur.x))
-      const cy = Math.max(-CURSOR_CLAMP, Math.min(CURSOR_CLAMP, cur.y))
+      const cx = heroInView ? Math.max(-CURSOR_CLAMP, Math.min(CURSOR_CLAMP, cur.x)) : 0
+      const cy = heroInView ? Math.max(-CURSOR_CLAMP, Math.min(CURSOR_CLAMP, cur.y)) : 0
 
       const farX = cx * CURSOR_FAR
       const farYc = cy * CURSOR_FAR

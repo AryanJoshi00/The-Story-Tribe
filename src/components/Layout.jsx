@@ -2,7 +2,7 @@ import { useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
-import ThemeToggle from './ThemeToggle'
+import GlobalStarfield from './GlobalStarfield'
 
 function ScrollToTop() {
   const location = useLocation()
@@ -34,10 +34,10 @@ export default function Layout() {
   return (
     <>
       <ScrollToTop />
+      <GlobalStarfield />
       <Navbar />
       <Outlet />
       <Footer />
-      <ThemeToggle />
     </>
   )
 }

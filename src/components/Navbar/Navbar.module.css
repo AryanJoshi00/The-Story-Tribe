@@ -233,28 +233,3 @@
     display: flex;
   }
 }
-
-/* Light mode: navbar stays light text when over hero (not scrolled) */
-:global([data-theme="light"]) .header:not(.scrolled) {
-  background-color: transparent !important;
-}
-
-:global([data-theme="light"]) .header:not(.scrolled) .logo,
-:global([data-theme="light"]) .header:not(.scrolled) .navLink:not(.navLinkActive),
-:global([data-theme="light"]) .header:not(.scrolled) .dropdownLink:not(.dropdownLinkActive) {
-  color: #ffffff;
-}
-
-:global([data-theme="light"]) .header:not(.scrolled) .navLinkActive,
-:global([data-theme="light"]) .header:not(.scrolled) .dropdownLinkActive {
-  color: var(--color-accent) !important;
-}
-
-:global([data-theme="light"]) .header:not(.scrolled) .hamburger span {
-  background-color: #ffffff;
-}
-
-:global([data-theme="light"]) .header:not(.scrolled) .mobileLink,
-:global([data-theme="light"]) .header:not(.scrolled) .mobileNavLabel {
-  color: #ffffff;
-}

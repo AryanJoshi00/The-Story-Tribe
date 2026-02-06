@@ -3,7 +3,7 @@
   position: relative;
   height: 100vh;
   min-height: 100vh;
-  background: var(--bg-base);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -289,29 +289,4 @@
   .subtitle {
     margin-bottom: 24px;
   }
-}
-
-/* Light mode: hero stays charcoal with light text (hero bg is dark) */
-:global([data-theme="light"]) .hero {
-  background: #1a1a1a;
-}
-
-:global([data-theme="light"]) .hero .title {
-  color: #ffffff;
-}
-
-:global([data-theme="light"]) .hero .subtitle {
-  color: rgba(255, 255, 255, 0.8);
-}
-
-:global([data-theme="light"]) .hero .cta {
-  background-color: #ffffff;
-  color: #1a1a1a;
-  border-color: transparent;
-}
-
-:global([data-theme="light"]) .hero .cta:hover {
-  background-color: transparent;
-  border-color: #ffffff;
-  color: #ffffff;
 }

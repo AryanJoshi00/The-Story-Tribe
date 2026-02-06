@@ -103,7 +103,7 @@ export const workshops = [
     description: 'Tim Hortons Café, BKC',
     fullDescription:
       'A no-screens evening filled with stories, music, conversations, and live performances, exploring the creativity of iconic ad campaigns.',
-    image: '/images/WS/WS10.png',
+    image: '/images/WS/WS10.webp',
     featured: true,
   },
 ]

@@ -56,7 +56,10 @@ export default function WorkshopsPage() {
                 </div>
               )}
               <h3 className={styles.cardTitle}>{workshop.title}</h3>
-              <p className={styles.cardDescription}>{workshop.description}</p>
+              <p className={styles.cardSubtitle}>{workshop.description}</p>
+              {workshop.fullDescription && (
+                <p className={styles.cardDescription}>{workshop.fullDescription}</p>
+              )}
             </article>
           ))}
         </div>

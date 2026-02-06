@@ -8,12 +8,6 @@ if ('scrollRestoration' in window.history) {
   window.history.scrollRestoration = 'manual'
 }
 
-/* Restore theme before first paint to avoid flash */
-const saved = typeof window !== 'undefined' && window.localStorage.getItem('tst-theme')
-if (saved === 'light' || saved === 'dark') {
-  document.documentElement.setAttribute('data-theme', saved)
-}
-
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

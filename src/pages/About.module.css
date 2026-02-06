@@ -12,7 +12,7 @@
 /* Full-width title row above two columns */
 .heading {
   font-family: 'DM Serif Display', Georgia, serif;
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-size: clamp(2.5rem, 6vw, 4rem);
   font-weight: 400;
   color: var(--text-primary);
   line-height: 1.2;
@@ -22,38 +22,61 @@
   padding: 0 var(--container-padding);
 }
 
-/* 45% / 55% split so left column has fixed ratio; sticky works relative to section */
+/* 45% / 55% split */
 .container {
   max-width: 1280px;
   width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 45% 55%;
+  grid-template-columns: 45% 45%;
   gap: clamp(2.5rem, 5vw, 4rem);
   align-items: start;
 }
 
-/* Left: sticky wrapper only; image stays inside column */
+/* Left: sticky image + caption as one composition */
 .imageBlock {
   position: sticky;
   top: 5rem;
-  width: 90%;
+  width: 95%;
   max-height: calc(100vh - 6rem);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   margin: 0 auto;
 }
 
 .founderImage {
-  width: 100%;
-  max-width: 100%;
+  width: 75%;
+  max-width: 75%;
   height: auto;
-  max-height: calc(100vh - 6rem);
+  max-height: 85vh;
   border-radius: 16px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
   object-fit: cover;
   object-position: center;
+  display: block;
+}
+
+.caption {
+  margin-top: 0.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.captionName {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.captionRole {
+  font-size: 0.8rem;
+  color: var(--text-label);
+  font-weight: 400;
 }
 
 .contentBlock {
@@ -62,10 +85,11 @@
 }
 
 .text {
-  font-size: 1.0625rem;
+  font-size: 1.2rem;
   line-height: 1.8;
   color: var(--text-muted);
   margin-bottom: 1.25rem;
+  text-align: justify;
 }
 
 .text:last-child {
@@ -87,6 +111,8 @@
   }
 
   .founderImage {
+    width: 100%;
+    max-width: 100%;
     max-height: none;
   }
 
@@ -102,10 +128,6 @@
 @media (max-width: 768px) {
   .section {
     padding: clamp(3rem, 6vw, 4rem) var(--container-padding);
-  }
-
-  .founderImage {
-    max-width: 100%;
   }
 
   .text {

@@ -1,0 +1,55 @@
+/* Global starfield: fixed, full viewport, behind all content. Drift + twinkle only; cursor applied in JS when hero in view. */
+.wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.35s ease;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #f5f5f0;
+  will-change: transform, opacity;
+  opacity: var(--base-opacity, 0.5);
+}
+
+/* Twinkle: opacity only (scale lives in drift to avoid transform conflict) */
+@keyframes globalTwinkle {
+  0%, 100% { opacity: var(--base-opacity, 0.5); }
+  50% { opacity: calc(var(--base-opacity, 0.5) * 1.5); }
+}
+
+/* Slow drift — non-directional, organic; subtle scale variation */
+@keyframes globalDrift {
+  0%, 100% { transform: translate(0, 0) scale(var(--base-scale, 1)); }
+  25% { transform: translate(var(--d1x, 0), var(--d1y, 0)) scale(calc(var(--base-scale, 1) * 1.08)); }
+  50% { transform: translate(var(--d2x, 0), var(--d2y, 0)) scale(var(--base-scale, 1)); }
+  75% { transform: translate(var(--d3x, 0), var(--d3y, 0)) scale(calc(var(--base-scale, 1) * 1.06)); }
+}
+
+.layerFar .star {
+  animation: globalDrift var(--dur, 14s) ease-in-out infinite,
+             globalTwinkle var(--twinkle-dur, 6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s), var(--twinkle-delay, 0s);
+}
+
+.layerMid .star {
+  animation: globalDrift var(--dur, 11s) ease-in-out infinite,
+             globalTwinkle var(--twinkle-dur, 5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s), var(--twinkle-delay, 0s);
+}
+
+.layerNear .star {
+  animation: globalDrift var(--dur, 8s) ease-in-out infinite,
+             globalTwinkle var(--twinkle-dur, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s), var(--twinkle-delay, 0s);
+}

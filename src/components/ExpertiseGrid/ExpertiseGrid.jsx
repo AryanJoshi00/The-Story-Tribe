@@ -63,13 +63,13 @@ export default function ExpertiseGrid() {
         </h2>
         <div className={styles.grid}>
           {items.map((item) => (
-            <article key={item.title} className={styles.card}>
+            <div key={item.title} className={styles.column}>
               <div className={styles.iconWrap}>
                 {iconMap[item.icon]}
               </div>
-              <h3 className={styles.cardTitle}>{item.title}</h3>
-              <p className={styles.cardText}>{item.text}</p>
-            </article>
+              <h3 className={styles.title}>{item.title}</h3>
+              <p className={styles.text}>{item.text}</p>
+            </div>
           ))}
         </div>
       </div>
