@@ -4,7 +4,7 @@ const items = [
   {
     icon: 'briefcase',
     title: 'Entrepreneur',
-    text: 'Founded The Story Tribe as a storytelling-first learning community that began with a single workshop and has since grown across institutes, cafés, festivals, and creative spaces.',
+    text: 'Co-founded The Story Tribe as a storytelling-first learning community that began with a single workshop and has since grown across institutes, cafés, festivals, and creative spaces.',
   },
   {
     icon: 'educator',

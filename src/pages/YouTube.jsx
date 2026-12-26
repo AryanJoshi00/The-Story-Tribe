@@ -30,7 +30,7 @@ function FeaturedCard({ video, title }) {
 }
 
 function VideoCard({ video, index, title }) {
-  const thumb = getYouTubeThumbnailUrl(video.url, 'hqdefault')
+  const thumb = getYouTubeThumbnailUrl(video.url, 'oardefault')
   const effectiveTitle = title || null
   return (
     <article className={styles.videoCard}>
@@ -48,6 +48,11 @@ function VideoCard({ video, index, title }) {
             className={styles.videoThumb}
             loading="lazy"
             decoding="async"
+            onError={(e) => {
+              // Upright cover missing: fall back once to the standard one.
+              const fallback = getYouTubeThumbnailUrl(video.url)
+              if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback
+            }}
           />
         )}
         {effectiveTitle && (

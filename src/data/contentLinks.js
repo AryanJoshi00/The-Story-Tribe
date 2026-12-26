@@ -41,14 +41,60 @@ export const youtubeVideos = [
 
 ]
 
+/* Covers are saved in /public/images/reels. A reel without one shows the logo instead. */
 export const instagramReels = [
-  { id: 1, url: 'https://www.instagram.com/reel/DUGChEzDOeW/' },
-  { id: 2, url: 'https://www.instagram.com/reel/DT76RL4DDmo/' },
-  { id: 3, url: 'https://www.instagram.com/reel/DTfcY_5kgq1/' },
-  { id: 4, url: 'https://www.instagram.com/reel/DTXEMA6DMw_/' },
-  { id: 5, url: 'https://www.instagram.com/reel/DTNvcq3DPha/' },
-  { id: 6, url: 'https://www.instagram.com/reel/DTEr1MRDJxN/' },
-  { id: 7, url: 'https://www.instagram.com/reel/DSL5BuZjJaj/' },
-  { id: 8, url: 'https://www.instagram.com/reel/DQzUh1zDMlT/' },
-  { id: 9, url: 'https://www.instagram.com/reel/DQv1MlsDA3W/' },
+  {
+    id: 1,
+    url: 'https://www.instagram.com/reel/DUGChEzDOeW/',
+    title: "Urinal Experiment to Nobel Prize!",
+    cover: '/images/reels/DUGChEzDOeW.webp',
+  },
+  {
+    id: 2,
+    url: 'https://www.instagram.com/reel/DT76RL4DDmo/',
+    title: "Masaan foretold Vicky-Katrina!",
+    cover: '/images/reels/DT76RL4DDmo.webp',
+  },
+  {
+    id: 3,
+    url: 'https://www.instagram.com/reel/DTfcY_5kgq1/',
+    title: "Nike's Logo: The Story Behind",
+    cover: '/images/reels/DTfcY_5kgq1.webp',
+  },
+  {
+    id: 4,
+    url: 'https://www.instagram.com/reel/DTXEMA6DMw_/',
+    title: "2025: The Year the Tribe Began",
+    cover: '/images/reels/DTXEMA6DMw_.webp',
+  },
+  {
+    id: 5,
+    url: 'https://www.instagram.com/reel/DTNvcq3DPha/',
+    title: "The Tale of 2 Teslas",
+    cover: '/images/reels/DTNvcq3DPha.webp',
+  },
+  {
+    id: 6,
+    url: 'https://www.instagram.com/reel/DTEr1MRDJxN/',
+    title: "Data Storytelling Case: ChatGPT",
+    cover: '/images/reels/DTEr1MRDJxN.webp',
+  },
+  {
+    id: 7,
+    url: 'https://www.instagram.com/reel/DSL5BuZjJaj/',
+    title: "Never Skip a (Salim-) Javed Akhtar Reel",
+    cover: '/images/reels/DSL5BuZjJaj.webp',
+  },
+  {
+    id: 8,
+    url: 'https://www.instagram.com/reel/DQzUh1zDMlT/',
+    title: "Day 1: Why Stories",
+    cover: '/images/reels/DQzUh1zDMlT.webp',
+  },
+  {
+    id: 9,
+    url: 'https://www.instagram.com/reel/DQv1MlsDA3W/',
+    title: "Day Zero: Leaving to Teach Again",
+    cover: '/images/reels/DQv1MlsDA3W.webp',
+  },
 ]

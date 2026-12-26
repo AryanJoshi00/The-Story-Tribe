@@ -151,13 +151,6 @@
   width: 100%;
 }
 
-@media (hover: none) {
-  .overlay {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* ---------- EMPTY STATE ---------- */
 .empty {
   padding: clamp(5rem, 10vw, 8rem) var(--container-padding);
