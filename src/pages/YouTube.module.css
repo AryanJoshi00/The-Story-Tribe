@@ -220,12 +220,6 @@
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 }
 
-@media (hover: none) {
-  .videoOverlay {
-    opacity: 1;
-  }
-}
-
 /* ---------- SECTION 3: BRAND STORY BLOCK ---------- */
 .storyBlock {
   padding: clamp(5rem, 10vw, 8rem) var(--container-padding);
