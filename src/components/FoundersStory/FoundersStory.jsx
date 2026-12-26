@@ -18,8 +18,8 @@ export default function FoundersStory() {
         </div>
         <div className={styles.imageBlock}>
           <img
-            src="/images/founder.jpg"
-            alt="Founder"
+            src="/images/founder.webp"
+            alt="Yogesh Kamath holding a bouquet"
             className={styles.founderImage}
             loading="lazy"
             width={480}

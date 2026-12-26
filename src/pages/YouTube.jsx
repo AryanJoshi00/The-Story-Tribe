@@ -124,7 +124,7 @@ export default function YouTube() {
         <h2 id="featured-videos-title" className={styles.sectionTitle}>
           Featured Videos
         </h2>
-        <div className={styles.shortsGrid} role="list">
+        <div className={styles.shortsGrid}>
           {youtubeVideos.map((video, index) => (
             <VideoCard
               key={video.url}

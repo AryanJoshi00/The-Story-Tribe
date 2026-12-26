@@ -11,7 +11,10 @@ const featuredWorkshops = allWorkshops.filter(w => w.featured === true)
 
 function WorkshopCard({ title, description, image, position }) {
   return (
-    <article className={`${styles.card} ${styles[position]}`}>
+    <article
+      className={`${styles.card} ${styles[position]}`}
+      aria-hidden={position !== 'center' && position !== 'moving-to-center'}
+    >
       <div className={styles.imageContainer}>
         <img src={image} alt={title} className={styles.cardImage} loading="lazy" />
       </div>
@@ -184,7 +187,6 @@ export default function Workshops() {
           className={styles.carousel}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          role="list"
         >
           {workshops.map((workshop, index) => (
             <WorkshopCard

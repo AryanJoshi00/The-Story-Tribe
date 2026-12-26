@@ -172,7 +172,7 @@ export default function Hero() {
     <section ref={heroRef} className={styles.hero} aria-label="Hero">
       <div className={styles.heroBg}>
         <img
-          src="/images/HeroBackground.jpeg"
+          src="/images/hero-background.webp"
           alt=""
           className={styles.heroImage}
           loading="eager"
@@ -280,7 +280,7 @@ export default function Hero() {
       {/* Logo: first in DOM so mobile stack shows it on top; desktop positions it absolute (right) */}
       <div ref={logoRef} className={styles.logoWrap}>
         <img
-          src="/images/logo.png"
+          src="/images/logo.webp"
           alt="The Story Tribe"
           className={`${styles.logoImg} ${logoAnimate ? styles.animate : ''}`}
           onAnimationEnd={handleLogoAnimationEnd}

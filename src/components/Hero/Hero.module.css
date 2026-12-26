@@ -201,38 +201,15 @@
   display: none;
 }
 
-/* Tablet: center content, logo scaled */
-@media (max-width: 900px) {
-  .hero {
-    justify-content: center;
-    text-align: center;
-  }
-
-  .content {
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 0;
-  }
-
+/* Small laptops, tablets and sideways phones: smaller logo so it never sits on the headline */
+@media (min-width: 769px) and (max-width: 1240px) {
   .title {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .subtitle {
-    margin-left: auto;
-    margin-right: auto;
+    font-size: clamp(2rem, 4.4vw, 3.4rem);
   }
 
   .logoWrap {
-    left: 50%;
-    top: 68%;
-    width: clamp(528px, 85vw, 858px);
-  }
-
-  .logoImg {
-    width: 100%;
-    max-width: none;
+    left: 79%;
+    width: min(40vw, 90vh);
   }
 }
 
@@ -245,6 +222,7 @@
     text-align: center;
     height: auto;
     min-height: 100vh;
+    min-height: 100svh;
     overflow: visible;
   }
 
@@ -288,5 +266,35 @@
 
   .subtitle {
     margin-bottom: 24px;
+  }
+}
+
+/* Phones: let the first line wrap instead of running off the screen */
+@media (max-width: 480px) {
+  .content {
+    width: 100%;
+  }
+
+  .titleLine:first-child {
+    display: block !important;
+    white-space: normal !important;
+    text-wrap: balance;
+  }
+}
+
+/* Sideways phones: short screens */
+@media (max-height: 480px) and (min-width: 769px) {
+  .hero {
+    height: auto;
+    min-height: 100vh;
+    padding-top: 4.5rem;
+  }
+
+  .title {
+    margin-bottom: 0.75rem;
+  }
+
+  .subtitle {
+    margin-bottom: 1.25rem;
   }
 }

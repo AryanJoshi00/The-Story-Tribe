@@ -3,7 +3,7 @@
  * - Landing page carousel (filtered by featured === true)
  * - Workshops page grid (all workshops)
  *
- * Images: /public/images/WS/WS1.png … WS10.png (served as /images/WS/WSn.png).
+ * Images: /public/images/WS/WS1.webp … WS10.webp (served as /images/WS/WSn.webp).
  */
 
 export const upcomingWorkshop = {
@@ -22,7 +22,7 @@ export const workshops = [
     description: 'The School of Thought, Andheri',
     fullDescription:
       'Our first workshop. A studio of 30 students and professionals across marketing, finance, HR, psychology, design etc., discussing everyday problems through a creativity lens.',
-    image: '/images/WS/WS1.png',
+    image: '/images/WS/WS1.webp',
     featured: false,
   },
   {
@@ -31,7 +31,7 @@ export const workshops = [
     description: 'MICA – The Mecca of Advertising',
     fullDescription:
       'Attended by ~50 students, exploring the theme of Cannes Lions 2023 and the Synaptic Theory of Creativity.',
-    image: '/images/WS/WS2.png',
+    image: '/images/WS/WS2.webp',
     featured: false,
   },
   {
@@ -40,7 +40,7 @@ export const workshops = [
     description: 'NMIMS School of Branding & Advertising, Mumbai',
     fullDescription:
       'A session for ~60 students of the \'25 batch, connecting creative thinking with real-world communication as a part of training and placements prep.',
-    image: '/images/WS/WS3.png',
+    image: '/images/WS/WS3.webp',
     featured: false,
   },
   {
@@ -49,7 +49,7 @@ export const workshops = [
     description: 'Literaria – Ambala Literature Festival',
     fullDescription:
       'Shared a panel with Dolly Singh and Shally Vij, discussing the role of stories in education, business, and life, with the students, and literature enthusiasts of Punjab and Haryana.',
-    image: '/images/WS/WS4.png',
+    image: '/images/WS/WS4.webp',
     featured: true,
   },
   {
@@ -58,7 +58,7 @@ export const workshops = [
     description: 'Xavier Institute of Communications, Mumbai',
     fullDescription:
       'A 4-hour workshop for ~40 postgraduate students creating campaigns before seeing award-winning ones, and comparing their instinct with excellence.',
-    image: '/images/WS/WS5.png',
+    image: '/images/WS/WS5.webp',
     featured: true,
   },
   {
@@ -67,7 +67,7 @@ export const workshops = [
     description: 'Atlas Skilltech University & Colaba Causeway',
     fullDescription:
       'A 3-day experience for ~60 BBA (Hons.) Digital Branding & Advertising students, blending theory, fieldwork at Colaba Causeway, and story presentations.',
-    image: '/images/WS/WS6.png',
+    image: '/images/WS/WS6.webp',
     featured: false,
   },
   {
@@ -76,7 +76,7 @@ export const workshops = [
     description: 'Reclamo, Mithibai College',
     fullDescription:
       "An immersive screening and guided storytelling session around 'The Final Copy' of Ilon Specht, exploring identity, self-worth, and creativity.",
-    image: '/images/WS/WS7.png',
+    image: '/images/WS/WS7.webp',
     featured: false,
   },
   {
@@ -85,7 +85,7 @@ export const workshops = [
     description: 'Mitron Bar & Café, Bandra',
     fullDescription:
       'An unconventional yet interactive lecture held in a bar setting, attracting professionals, business owners, and curious minds to discover the power of stories.',
-    image: '/images/WS/WS8.png',
+    image: '/images/WS/WS8.webp',
     featured: true,
   },
   {
@@ -94,7 +94,7 @@ export const workshops = [
     description: "Andrean Entrepreneurship & Incubation Cell, St. Andrew's College, Mumbai",
     fullDescription:
       'A placement-oriented workshop for ~60 students, linking creative thinking with real-world communication challenges.',
-    image: '/images/WS/WS9.png',
+    image: '/images/WS/WS9.webp',
     featured: false,
   },
   {

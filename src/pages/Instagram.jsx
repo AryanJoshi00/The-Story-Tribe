@@ -3,9 +3,10 @@ import { instagramReels } from '../data/contentLinks'
 import { fetchOgPreview } from '../utils/ogPreview'
 import styles from './Instagram.module.css'
 
-function ReelCard({ reel, preview }) {
+function ReelCard({ reel, preview, number }) {
   const { image, description } = preview || {}
-  const hasImage = Boolean(image)
+  const [failed, setFailed] = useState(false)
+  const hasImage = Boolean(image) && !failed
 
   return (
     <li className={styles.card}>
@@ -14,7 +15,7 @@ function ReelCard({ reel, preview }) {
         target="_blank"
         rel="noopener noreferrer"
         className={styles.cardLink}
-        aria-label="Watch reel on Instagram"
+        aria-label={`Watch reel ${number} on Instagram`}
       >
         <div className={styles.thumbWrap}>
           {hasImage ? (
@@ -24,16 +25,25 @@ function ReelCard({ reel, preview }) {
               className={styles.thumb}
               loading="lazy"
               decoding="async"
+              onError={() => setFailed(true)}
             />
           ) : (
-            <div className={styles.thumbPlaceholder} aria-hidden />
+            <div className={styles.thumbPlaceholder} aria-hidden>
+              <span className={styles.placeholderInner}>
+                <img src="/images/logo.webp" alt="" loading="lazy" />
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.5v13l11-6.5z" />
+                </svg>
+                Watch on Instagram
+              </span>
+            </div>
           )}
         </div>
-        <div className={styles.overlay} aria-hidden>
-          {description && (
+        {hasImage && description && (
+          <div className={styles.overlay} aria-hidden>
             <p className={styles.caption}>{description}</p>
-          )}
-        </div>
+          </div>
+        )}
       </a>
     </li>
   )
@@ -47,14 +57,15 @@ export default function Instagram() {
     if (!hasReels) return
     let cancelled = false
     const urls = [...new Set(instagramReels.map((r) => r.url))]
-    Promise.all(urls.map((url) => fetchOgPreview(url))).then((results) => {
-      if (cancelled) return
-      const next = {}
-      urls.forEach((url, i) => {
-        next[url] = results[i]
-      })
-      setPreviews((prev) => ({ ...prev, ...next }))
-    })
+    // One at a time: the preview service rejects bursts of requests.
+    const load = async () => {
+      for (const url of urls) {
+        const preview = await fetchOgPreview(url)
+        if (cancelled) return
+        setPreviews((prev) => ({ ...prev, [url]: preview }))
+      }
+    }
+    load()
     return () => { cancelled = true }
   }, [hasReels, instagramReels])
 
@@ -78,8 +89,8 @@ export default function Instagram() {
           Pause mid-scroll to watch stories, facts, ideas, observations, and theories made simple, engaging, and fun to explore, all on Instagram.
         </p>
         <ul className={styles.grid}>
-          {instagramReels.map((reel) => (
-            <ReelCard key={reel.url} reel={reel} preview={previews[reel.url]} />
+          {instagramReels.map((reel, index) => (
+            <ReelCard key={reel.url} reel={reel} preview={previews[reel.url]} number={index + 1} />
           ))}
         </ul>
       </section>

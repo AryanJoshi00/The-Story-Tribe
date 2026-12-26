@@ -3,29 +3,28 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import GlobalStarfield from './GlobalStarfield'
+import { getPageMeta } from '../data/pageMeta'
 
-function ScrollToTop() {
-  const location = useLocation()
+function PageChange() {
+  const { pathname } = useLocation()
 
   useLayoutEffect(() => {
-    const html = document.documentElement
+    window.scrollTo({ top: 0, behavior: 'instant' })
 
-    if (location.pathname === '/') {
-      // HARD RESET FOR HOME
-      html.style.scrollBehavior = 'auto'
-      window.scrollTo(0, 0)
+    const { title, description, found } = getPageMeta(pathname)
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
 
-      requestAnimationFrame(() => {
-        html.style.scrollBehavior = ''
-      })
-    } else {
-      // SMOOTH SCROLL FOR INNER PAGES
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      })
+    let robots = document.querySelector('meta[name="robots"]')
+    if (found) {
+      robots?.remove()
+    } else if (!robots) {
+      robots = document.createElement('meta')
+      robots.name = 'robots'
+      robots.content = 'noindex'
+      document.head.append(robots)
     }
-  }, [location.pathname])
+  }, [pathname])
 
   return null
 }
@@ -33,10 +32,13 @@ function ScrollToTop() {
 export default function Layout() {
   return (
     <>
-      <ScrollToTop />
+      <PageChange />
+      <a href="#content" className="skipLink">Skip to content</a>
       <GlobalStarfield />
       <Navbar />
-      <Outlet />
+      <div id="content" tabIndex={-1} style={{ outline: 'none' }}>
+        <Outlet />
+      </div>
       <Footer />
     </>
   )

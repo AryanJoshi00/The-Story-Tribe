@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import emailjs from '@emailjs/browser'
+import { useDialog } from '../../utils/useDialog'
 import styles from './WorkshopRegisterModal.module.css'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -12,35 +13,30 @@ export default function WorkshopRegisterModal({ open, onClose, workshopTitle }) 
   const [submitted, setSubmitted] = useState(false)
   const [message, setMessage] = useState(null)
   const [isSuccess, setIsSuccess] = useState(false)
-  const formRef = useRef(null)
-  const firstInputRef = useRef(null)
+  const [showErrors, setShowErrors] = useState(false)
+  const dialogRef = useDialog(open, onClose)
 
   const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
   const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
   const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 
-  const isValid = name.trim() && EMAIL_REGEX.test(email.trim()) && phone.trim().length >= 10
+  const phoneDigits = phone.replace(/\D/g, '')
+  const errors = {
+    name: name.trim() ? null : 'Enter your name.',
+    email: EMAIL_REGEX.test(email.trim()) ? null : 'Enter a valid email address.',
+    phone:
+      /^[+\d\s().-]+$/.test(phone.trim()) && phoneDigits.length >= 10 && phoneDigits.length <= 15
+        ? null
+        : 'Enter a phone number with at least 10 digits.',
+  }
+  const isValid = !errors.name && !errors.email && !errors.phone
 
   useEffect(() => {
     if (!open) return
     setMessage(null)
     setSubmitted(false)
     setSending(false)
-    const t = requestAnimationFrame(() => {
-      firstInputRef.current?.focus()
-    })
-    return () => cancelAnimationFrame(t)
-  }, [open])
-
-  useEffect(() => {
-    if (open) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-    return () => {
-      document.body.style.overflow = ''
-    }
+    setShowErrors(false)
   }, [open])
 
   const handleBackdropClick = (e) => {
@@ -66,10 +62,16 @@ export default function WorkshopRegisterModal({ open, onClose, workshopTitle }) 
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (sending || submitted || !isValid) return
+    if (sending || submitted) return
+    if (!isValid) {
+      setShowErrors(true)
+      const firstInvalid = Object.keys(errors).find((key) => errors[key])
+      document.getElementById(`register-${firstInvalid}`)?.focus()
+      return
+    }
 
     if (!serviceId || !templateId || !publicKey) {
-      setMessage('Email service is not configured. Please add env variables.')
+      setMessage('Registration is not available right now. Please contact us instead.')
       setIsSuccess(false)
       return
     }
@@ -85,17 +87,14 @@ export default function WorkshopRegisterModal({ open, onClose, workshopTitle }) 
         setSending(false)
         setSubmitted(true)
         setIsSuccess(true)
-        setMessage('Registration successful! Please check your email for confirmation.')
+        setMessage('Thank you, your registration has been sent. We will be in touch.')
         setName('')
         setEmail('')
         setPhone('')
-        setTimeout(() => {
-          onClose()
-        }, 2200)
         return
       } catch (err) {
         lastError = err
-        if (process.env.NODE_ENV !== 'production') {
+        if (import.meta.env.DEV) {
           console.error('EmailJS error:', err)
         }
         if (attempt < maxAttempts && isNetworkError(err)) {
@@ -125,7 +124,7 @@ export default function WorkshopRegisterModal({ open, onClose, workshopTitle }) 
       aria-modal="true"
       aria-labelledby="register-modal-title"
     >
-      <div className={styles.modal}>
+      <div ref={dialogRef} className={styles.modal}>
         <button
           type="button"
           className={styles.closeBtn}
@@ -137,13 +136,25 @@ export default function WorkshopRegisterModal({ open, onClose, workshopTitle }) 
         <h2 id="register-modal-title" className={styles.title}>
           Register for {workshopTitle || 'Workshop'}
         </h2>
-        <form ref={formRef} onSubmit={handleSubmit} className={styles.form} noValidate>
-          <label className={styles.label}>
+        {submitted ? (
+          <div className={styles.form}>
+            <p className={styles.messageSuccess} role="status">
+              {message}
+            </p>
+            <button type="button" className={styles.submitBtn} onClick={onClose} autoFocus>
+              Close
+            </button>
+          </div>
+        ) : (
+        <form onSubmit={handleSubmit} className={styles.form} noValidate>
+          <label htmlFor="register-name" className={styles.label}>
             Name <span className={styles.required}>*</span>
           </label>
           <input
-            ref={firstInputRef}
+            id="register-name"
             type="text"
+            aria-invalid={Boolean(showErrors && errors.name)}
+            aria-describedby={showErrors && errors.name ? 'register-name-error' : undefined}
             className={styles.input}
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -152,11 +163,17 @@ export default function WorkshopRegisterModal({ open, onClose, workshopTitle }) 
             autoComplete="name"
             disabled={sending}
           />
-          <label className={styles.label}>
+          {showErrors && errors.name && (
+            <p id="register-name-error" className={styles.messageError}>{errors.name}</p>
+          )}
+          <label htmlFor="register-email" className={styles.label}>
             Email <span className={styles.required}>*</span>
           </label>
           <input
+            id="register-email"
             type="email"
+            aria-invalid={Boolean(showErrors && errors.email)}
+            aria-describedby={showErrors && errors.email ? 'register-email-error' : undefined}
             className={styles.input}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -165,11 +182,17 @@ export default function WorkshopRegisterModal({ open, onClose, workshopTitle }) 
             autoComplete="email"
             disabled={sending}
           />
-          <label className={styles.label}>
+          {showErrors && errors.email && (
+            <p id="register-email-error" className={styles.messageError}>{errors.email}</p>
+          )}
+          <label htmlFor="register-phone" className={styles.label}>
             Phone Number <span className={styles.required}>*</span>
           </label>
           <input
+            id="register-phone"
             type="tel"
+            aria-invalid={Boolean(showErrors && errors.phone)}
+            aria-describedby={showErrors && errors.phone ? 'register-phone-error' : undefined}
             className={styles.input}
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
@@ -177,21 +200,24 @@ export default function WorkshopRegisterModal({ open, onClose, workshopTitle }) 
             required
             autoComplete="tel"
             disabled={sending}
-            minLength={10}
           />
-          {message && (
-            <p className={isSuccess ? styles.messageSuccess : styles.messageError} role="status">
+          {showErrors && errors.phone && (
+            <p id="register-phone-error" className={styles.messageError}>{errors.phone}</p>
+          )}
+          {message && !isSuccess && (
+            <p className={styles.messageError} role="alert">
               {message}
             </p>
           )}
           <button
             type="submit"
             className={styles.submitBtn}
-            disabled={sending || !isValid}
+            disabled={sending}
           >
             {sending ? 'Sending…' : 'Register Now'}
           </button>
         </form>
+        )}
       </div>
     </div>
   )

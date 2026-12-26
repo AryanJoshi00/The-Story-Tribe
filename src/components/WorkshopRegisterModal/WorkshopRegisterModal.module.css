@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: 1050;
   padding: var(--container-padding);
   animation: fadeIn 0.2s ease-out;
 }
@@ -45,10 +45,10 @@
 
 .closeBtn {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 2.25rem;
-  height: 2.25rem;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -79,7 +79,7 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 0.75rem;
 }
 
 .label {
@@ -110,7 +110,7 @@
 
 .input:focus {
   outline: none;
-  border-color: var(--border-hover);
+  border-color: var(--color-accent);
 }
 
 .input:disabled {
@@ -131,7 +131,7 @@
 }
 
 .submitBtn {
-  margin-top: 0.25rem;
+  margin-top: 0.5rem;
   padding: 0.75rem 1.75rem;
   background-color: var(--text-primary);
   color: var(--bg-base);

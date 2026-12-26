@@ -10,8 +10,8 @@ export default function About() {
         <div className={styles.container}>
           <div className={styles.imageBlock}>
             <img
-              src="/images/founder.jpg"
-              alt="Founder"
+              src="/images/founder.webp"
+              alt="Yogesh Kamath holding a bouquet"
               className={styles.founderImage}
               loading="eager"
               width={600}
@@ -28,11 +28,11 @@ export default function About() {
 </p>
 
 <p className={styles.text}>
-  What began with the announcement of one small workshop, today, has taken me to places I never planned for. Meeting the most interesting, passionate and wonderful storytellers, in few of the most renowned institutions, across a long list of workshops and events, we continue to grow The Tribe, every step of the way.
+  What began with the announcement of one small workshop, today, has taken me to places I never planned for. Meeting the most interesting, passionate and wonderful storytellers, in a few of the most renowned institutions, across a long list of workshops and events, we continue to grow The Tribe, every step of the way.
 </p>
 
 <p className={styles.text}>
-  Yet the one moment that raced a realisation, when someone asked for my autograph! It wasn't about fame but the moment it dawned upon, Movement Creates Momentum. It stripped away the illusion that I had to do this alone. And as Majru sahab said, "Main akela hi chala tha jaanib-e-manzil magar, log saath aate gaye aur kaarvaan banta gaya."
+  Yet the one moment that sparked a realisation was when someone asked for my autograph! It wasn't about fame but the moment it dawned upon me: Movement Creates Momentum. It stripped away the illusion that I had to do this alone. And as Majrooh sahab said, "Main akela hi chala tha jaanib-e-manzil magar, log saath aate gaye aur kaarvaan banta gaya."
 </p>
 
 <p className={styles.text}>

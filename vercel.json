@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/:page(workshops|courses|youtube|instagram|books|public-speaking|contact|about)",
       "destination": "/index.html"
     }
   ]

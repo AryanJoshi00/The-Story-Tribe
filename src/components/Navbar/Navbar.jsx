@@ -37,9 +37,20 @@ export default function Navbar() {
     setContentOpen(false)
   }, [location.pathname])
 
+  useEffect(() => {
+    if (!mobileOpen && !contentOpen) return
+    const onKeyDown = (e) => {
+      if (e.key !== 'Escape') return
+      setMobileOpen(false)
+      setContentOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [mobileOpen, contentOpen])
+
   return (
     <header
-      className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}
+      className={`${styles.header} ${scrolled || mobileOpen ? styles.scrolled : ''}`}
       role="banner"
     >
       <div className={styles.container}>
@@ -55,13 +66,17 @@ export default function Navbar() {
                 className={styles.dropdownWrap}
                 onMouseEnter={() => setContentOpen(true)}
                 onMouseLeave={() => setContentOpen(false)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) setContentOpen(false)
+                }}
               >
                 <button
                   type="button"
                   className={`${styles.navLink} ${isContentActive ? styles.navLinkActive : ''}`}
                   aria-expanded={contentOpen}
                   aria-haspopup="true"
-                  onClick={() => setContentOpen((v) => !v)}
+                  // Hover already opens it for a mouse, so only the keyboard (detail 0) toggles.
+                  onClick={(e) => setContentOpen((v) => (e.detail === 0 ? !v : true))}
                 >
                   {item.label}
                 </button>
@@ -98,7 +113,8 @@ export default function Navbar() {
         <button
           type="button"
           className={styles.hamburger}
-          aria-label="Toggle menu"
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          aria-controls="mobile-menu"
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}
         >
@@ -108,7 +124,11 @@ export default function Navbar() {
         </button>
       </div>
 
-      <div className={`${styles.mobileNav} ${mobileOpen ? styles.mobileNavOpen : ''}`}>
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile"
+        className={`${styles.mobileNav} ${mobileOpen ? styles.mobileNavOpen : ''}`}
+      >
         {navItems.map((item) =>
           item.dropdown ? (
             <div key={item.label} className={styles.mobileDropdown}>
@@ -137,7 +157,7 @@ export default function Navbar() {
             </NavLink>
           )
         )}
-      </div>
+      </nav>
     </header>
   )
 }

@@ -8,7 +8,7 @@ import ExpertiseGrid from '../components/ExpertiseGrid'
 export default function Home() {
   const { key: locationKey } = useLocation()
   return (
-    <>
+    <main>
       <Hero />
       <div className="mainContent" key={locationKey}>
         <ScrollReveal>
@@ -21,6 +21,6 @@ export default function Home() {
           <ExpertiseGrid />
         </ScrollReveal>
       </div>
-    </>
+    </main>
   )
 }

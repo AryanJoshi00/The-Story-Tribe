@@ -9,7 +9,7 @@
 
 /* ---------- SECTION 1: HERO CONTENT SHOWCASE ---------- */
 .hero {
-  padding: clamp(5rem, 10vw, 8rem) var(--container-padding) clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(5.5rem, 10vw, 8rem) var(--container-padding) clamp(2.5rem, 5vw, 4rem);
   display: flex;
   align-items: center;
   gap: clamp(2rem, 5vw, 4rem);
@@ -108,12 +108,12 @@
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.65);
-  background: rgba(0, 0, 0, 0.35);
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.7);
   padding: 0.35rem 0.65rem;
   border-radius: 4px;
   z-index: 1;
@@ -202,7 +202,9 @@
   text-align: center;
 }
 
-.videoCard:hover .videoOverlay {
+.videoCard:hover .videoOverlay,
+.videoCardLink:focus-visible .videoOverlay,
+.featuredCardLink:focus-visible .videoOverlay {
   opacity: 1;
 }
 
@@ -216,6 +218,12 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+@media (hover: none) {
+  .videoOverlay {
+    opacity: 1;
+  }
 }
 
 /* ---------- SECTION 3: BRAND STORY BLOCK ---------- */
@@ -287,11 +295,10 @@
     margin-right: auto;
   }
 
+  .heroContent,
   .heroFeatured {
-    max-width: 100%;
-  }
-
-  .heroFeatured {
+    flex: 0 0 auto;
+    width: 100%;
     max-width: 100%;
   }
 
